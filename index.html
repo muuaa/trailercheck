@@ -828,12 +828,12 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <header class="lhead"><span class="lico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8zM6 5.5H5v15h14v-15h-1"/><path d="M9 13l2 2 4-4"/></svg></span><div class="lhead-body"><div class="lesson-meta"><span class="pill">Lesson 2 of 9</span><span>Paperwork</span></div>
     <h1>Annual inspection</h1>
     <p class="lede">Every trailer needs a safety inspection once a year. The driver shows it to you as a paper, a sticker on the trailer, or both.</p>
-    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Dated within the <b>last 12 months</b>.</span></li><li><span>It must show the trailer <b>passed</b>.</span></li><li><span>It must be <b>filled in and signed</b>.</span></li><li><span>Match the paper to the trailer: VIN, unit # or plate.</span></li><li><span>On a <b>sticker</b>, only the <b>date</b> matters.</span></li><li><span>The <b>manufacturer plate</b> is only needed when you have to check the VIN, not every time.</span></li><li><span>A valid <b>sticker</b> means it can roll, but we still need the <b>paper</b>: ask dispatch or the updaters to request it from the broker.</span></li></ul></div></div></header>
+    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Dated within the <b>last 12 months</b>.</span></li><li><span>It must show the trailer <b>passed</b>.</span></li><li><span>It must be <b>filled in and signed</b>.</span></li><li><span>The <b>VIN must match</b> the registration VIN.</span></li><li><span>On a <b>sticker</b>, only the <b>date</b> matters.</span></li><li><span>The <b>manufacturer plate</b> is only needed when you have to check the VIN, not every time.</span></li><li><span>A valid <b>sticker</b> means it can roll, but we still need the <b>paper</b>: ask dispatch or the updaters to request it from the broker.</span></li></ul></div></div></header>
     <div class="rule ok"><b class="tag">Key rule</b><div><strong>Sticker = OK to roll. Paper is still needed.</strong> If the driver only has a valid sticker, the trailer can roll, but ask the dispatcher or an updater to request the inspection paper from the broker.</div></div>
     <div class="things">
       <div class="thing"><b>1 · Date</b><span>Within the last 12 months. Older than that = expired → inform.</span></div>
       <div class="thing"><b>2 · PASSED</b><span>It must say passed (or have the pass box ticked). Failed or blank → inform.</span></div>
-      <div class="thing"><b>3 · It's this trailer</b><span>Match the <b>VIN</b>, <b>unit #</b> or <b>plate #</b> to the registration. One match is enough.</span></div>
+      <div class="thing"><b>3 · It's this trailer</b><span>The <b>VIN must match</b> the registration VIN, character by character. A matching unit # or plate is not enough.</span></div>
       <div class="thing"><b>4 · Filled and signed</b><span>The paper must be <b>filled in</b> (not blank) and <b>signed</b> by the inspector. Blank or not signed → inform.</span></div>
     </div>
     <h2>Try it: is the inspection still valid?</h2>
@@ -851,7 +851,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <tr><th>Today</th><th>Inspection date</th><th>Result</th><th>Matches registration?</th><th>Decision</th></tr>
       <tr><td>Nov 18, 2026</td><td>Mar 3, 2026</td><td>PASSED</td><td>VIN matches</td><td><span class="dot good" style="display:inline-block"></span> OK</td></tr>
       <tr><td>Nov 18, 2026</td><td>Oct 2, 2025</td><td>PASSED</td><td>VIN matches</td><td><span class="dot bad" style="display:inline-block"></span> Over 12 months → inform</td></tr>
-      <tr><td>Nov 18, 2026</td><td>Jun 9, 2026</td><td>PASSED</td><td>Unit # is different</td><td><span class="dot bad" style="display:inline-block"></span> Wrong trailer? → inform</td></tr>
+      <tr><td>Nov 18, 2026</td><td>Jun 9, 2026</td><td>PASSED</td><td>Unit # matches, VIN is different</td><td><span class="dot bad" style="display:inline-block"></span> VIN must match → inform</td></tr>
       <tr><td>Nov 18, 2026</td><td>Sticker only, Aug 2026</td><td>—</td><td>Sticker is on this trailer</td><td><span class="dot good" style="display:inline-block"></span> OK to roll, request the paper from the broker</td></tr>
     </table></div>
     <h2>Inspection stickers and the VIN plate</h2>
@@ -1422,7 +1422,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <div class="sheet-find"><label for="sheetFind">Find a rule</label><input id="sheetFind" type="search" placeholder="Try: PSI, KPRA, zip tie, sticker, fuel" autocomplete="off"><span class="hint" id="sheetCount" role="status"></span></div>
     <div class="sheet" id="sheet">
       <div class="card"><h3>Registration</h3><ul class="dots"><li>Plate · VIN · Expiry</li><li>"NO EXPIRY" / "PERMANENT" = valid</li><li>Expired → inform · empty expiry box = valid · application receipt = accepted</li><li>Temporary permit: valid until its date, <b>inform</b> about the expiration</li><li><b>No plate = can't roll</b>, in any situation</li><li>VIN: 17 characters, no I, O or Q</li></ul></div>
-      <div class="card"><h3>Annual inspection</h3><ul class="dots"><li>Within the last 12 months</li><li>Says PASSED</li><li>Filled in and signed</li><li>VIN, unit # or plate matches the registration</li><li><b>Sticker = OK to roll</b>, but request the paper from the broker</li></ul></div>
+      <div class="card"><h3>Annual inspection</h3><ul class="dots"><li>Within the last 12 months</li><li>Says PASSED</li><li>Filled in and signed</li><li><b>VIN must match</b> the registration</li><li><b>Sticker = OK to roll</b>, but request the paper from the broker</li></ul></div>
       <div class="card"><h3>Bill of lading</h3><ul class="dots"><li>Total weight · Hazmat · Destination · Date</li><li><b>Hazmat → inform immediately</b></li><li>Over 30,000 lb → certified scale (CAT or QT)</li><li>Date should be today</li><li>Empty trailer → no BOL needed</li></ul></div>
       <div class="card"><h3>KPRA limits</h3><ul class="dots"><li><b>40'</b> CA</li><li><b>40'6"</b> MI (min 37'6")</li><li><b>41'</b> AL DC FL MD NC NH NJ PA RI SC TN VA VT</li><li><b>42'6"</b> IL Class III: smaller roads (45'6" on Class I/II: Interstates, tollways, approved state highways)</li><li><b>43'</b> CT IN ME MN NY WI</li></ul></div>
       <div class="card"><h3>California</h3><ul class="dots"><li>KPRA max 40 ft</li><li>Going to or in CA with <b>no side skirts</b> → inform</li></ul></div>
@@ -1598,14 +1598,14 @@ const DOCS={
     {k:'Destination',v:'Atlanta, Georgia',b:[3,14.2,29,5.5],t:'good',n:'"To Consignee" = where it is going.'},
     {k:'Date',v:'18-Nov-26',b:[30.5,11.2,18,3.3],t:'good',n:'Print date. Should be today.'},
     {k:'Trailer #',v:'AZNG HV2602539',b:[72,11.2,26,3.3],t:'good',n:'Should match the trailer in the video.'}]},
- 'insp-amazon':{tab:'Amazon Trailer DOT',img:'img/insp-amazon.jpg',tone:'good',
-   verdict:'<b>OK.</b> The <b>Pass</b> box is ticked and it is dated 3/30/2026. The Trailer VIN field is empty, so match the trailer with the unit # or the plate.',
+ 'insp-amazon':{tab:'Amazon Trailer DOT',img:'img/insp-amazon.jpg',tone:'warn',
+   verdict:'<b>Check the VIN.</b> The <b>Pass</b> box is ticked and it is dated 3/30/2026, but the Trailer VIN field is empty. The VIN must match, so ask for a photo of the VIN plate to check it. Can\'t check it → inform.',
    fields:[
     {k:'Result',v:'Inspection Status: Pass ticked',b:[84,3,15,8],t:'good'},
     {k:'Date',v:'3/30/2026',b:[35,16.3,9,2.6],t:'good'},
     {k:'Unit #',v:'HV2600217',b:[45,9.6,15,2.4],t:'good'},
     {k:'Plate',v:'PD98467 / IN',b:[60,9.6,21,2.4],t:'good'},
-    {k:'Trailer VIN',v:'(empty)',b:[44,16.5,36,2.6],t:'warn',n:'Use the unit # or plate to match instead.'}]},
+    {k:'Trailer VIN',v:'(empty)',b:[44,16.5,36,2.6],t:'warn',n:'The VIN must match. Check it on the VIN plate.'}]},
  'insp-amerit':{tab:'Amerit (digital)',img:'img/insp-amerit.jpg',tone:'good',
    verdict:'<b>OK.</b> A digital report: every item has a <b>green check</b> (OK), Status is <b>Complete</b>, dated 4/26/2026. A red X means needs repair: inform.',
    fields:[
@@ -1641,7 +1641,7 @@ const DOCS={
     {k:'Vehicle #',v:'USX 003636',b:[3,6,30,1.8],t:'good'},
     {k:'VIN (handwritten)',v:'Match to the registration',b:[3,7.9,33,1.8],t:'warn'}]},
  'insp-loves':{tab:"Love's / Speedco",img:'img/insp-loves.jpg',tone:'good',
-   verdict:'<b>OK.</b> Dated 9/1/2026 (within 12 months) and it says <b>Passed</b>. Match the trailer with the trailer number, VIN or plate.',
+   verdict:'<b>OK.</b> Dated 9/1/2026 (within 12 months) and it says <b>Passed</b>. The <b>VIN must match</b> the registration VIN.',
    fields:[
     {k:'Date',v:'9/1/2026',b:[68,0.3,31,4],t:'good',n:'Within the last 12 months.'},
     {k:'Result',v:'DOT INSPECTION — Passed',b:[33,10.3,34,3.2],t:'good'},
@@ -1747,7 +1747,7 @@ const DOCS={
 };
 function renderDocs(el){
   const ids=el.dataset.set.split(','); let cur=ids[0];
-  const FOCUS={reg:['Plate','VIN','Expiry date'],insp:['Inspection date','Passed','VIN / unit # / plate'],stk:['Inspection date'],bol:['Total weight','Hazmat','Destination','Date','Every page'],scl:['Steer','Drive','Trailer','Gross']};
+  const FOCUS={reg:['Plate','VIN','Expiry date'],insp:['Inspection date','Passed','VIN must match'],stk:['Inspection date'],bol:['Total weight','Hazmat','Destination','Date','Every page'],scl:['Steer','Drive','Trailer','Gross']};
   const fk=ids[0].split('-')[0], focusList=FOCUS[fk]||[];
   const focus=focusList.length?`<div class="focus-note"><span class="fn-ico">🎯</span><div><b>Only look for:</b> ${focusList.map(x=>`<span class="fchip">${x}</span>`).join('')}<p>${fk==='scl'?'Everything else (location, tractor and trailer numbers, fee, signature…) doesn\'t matter for the balance.':fk==='bol'?'Everything else (shipper, carrier, seal, pallets, barcodes…) doesn\'t matter for our check. From the destination you only need the <b>state</b>, for KPRA.':'Everything else on the paper (owner, address, state, make, model, fees, barcodes…) doesn\'t matter for our check. Skip it.'}</p></div></div>`:'';
   el.innerHTML='<div class="stack">'+focus+'<div class="docs-tabs" role="tablist"></div><div class="viewer"><div class="docimg"><img alt=""></div><div class="stack"><div class="verdict"></div><div class="fields"></div><p class="hint">Click the picture to zoom.</p></div></div></div>';
@@ -1901,6 +1901,7 @@ $$('#phrases .copy').forEach(b=>b.onclick=()=>copyText($('#ph'+b.dataset.i).text
 
 /* ---------- quiz ---------- */
 const Q=[
+ {"t": "Papers", "q": "The inspection unit # and plate match the registration, but one character of the VIN is different. What do you do?", "a": ["OK, the unit # and plate match", "The VIN must match: inform", "OK if the driver says it is the same trailer"], "c": 1, "e": "The VIN must match the registration. A matching unit # or plate is not enough."},
  {"t": "Basics", "q": "What three things do you check on every registration?", "a": ["Plate, VIN and expiry date", "Owner name, address and state", "Color, make and year"], "c": 0, "e": "Plate, VIN and expiry. Nothing else matters on a registration."},
  {"t": "Basics", "q": "Over what BOL weight does the driver go to a certified scale?", "a": ["20,000 lb", "30,000 lb", "34,000 lb", "80,000 lb"], "c": 1, "e": "Over 30,000 lb: certified scale (CAT or QT)."},
  {"t": "Basics", "q": "The axle weight limits are:", "a": ["Steer 12,000 · drive 34,000 · trailer 34,000 · gross 80,000", "Steer 13,000 · drive 34,000 · trailer 34,000 · gross 80,000", "Steer 12,000 · drive 36,000 · trailer 36,000 · gross 84,000"], "c": 0, "e": "Steer 12k, drive 34k, trailer 34k, gross 80k."},
