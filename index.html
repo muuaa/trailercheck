@@ -1,11 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="brand/ugl-trailer-check.png"></head><body><title>UGL Trailer Check Training</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="description" content="Training for UGL Dispatch Services trailer checkers: registrations, inspections, BOLs, scale tickets, KPRA, the walkaround video and how to inform.">
-<meta property="og:title" content="UGL Trailer Check Training">
-<meta property="og:description" content="Learn to check a trailer, step by step, with real papers and real videos from the job.">
-<meta property="og:image" content="thumb.jpg">
-<meta name="theme-color" content="#243c48">
-<script>document.documentElement.classList.add("m-enter");setTimeout(()=>document.documentElement.classList.add("m-enter-done"),1300)</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +7,7 @@
 <style>
 /* Layout: course app. Navy top bar with the logo, a course outline with progress on the left, one lesson at a time on the right */
 :root{
-  --bg:#f5f6f8; --surface:#ffffff; --sunken:#eef1f4; --ink:#121821; --muted:#4a5462; --line:#e1e5ea; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+  --bg:#f5f6f8; --surface:#ffffff; --sunken:#eef1f4; --ink:#121821; --muted:#5b6573; --line:#e1e5ea; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
   --warn:#e09a0f; --warn-ink:#8a5a00; --warn-soft:#fdf1d8;
   --brand:#c4262b; --brand-ink:#a81f24; --brand-soft:#fbe7e7; --navy:#243c48; --silver:#e4e4e4;
   --red:#c62828; --red-soft:#fbe5e3; --ok:#1d7448; --ok-soft:#e0f1e7; --info:#235d9e; --info-soft:#e3edf8;
@@ -650,67 +644,11 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .b-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media (max-width:600px){.b-sliders{grid-template-columns:minmax(0,1fr)}.b-bar{grid-template-columns:56px minmax(0,1fr) 72px}.b-bar .bl{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-:where(img){height:auto}
-/* ===== Polish layer: one button pair, hover and press, hero entrance, real photos ===== */
-:root{--m-in:150ms;--m-out:120ms;--m-press:90ms;--m-ease:cubic-bezier(.2,.7,.2,1)}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:10px;border:2px solid var(--brand);font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-/* buttons: one solid (brand) and one outline */
-.btn{background:var(--brand);color:#fff;transition:transform var(--m-out) var(--m-ease),background-color var(--m-out),border-color var(--m-out),box-shadow var(--m-out)}
-.btn:hover{background:var(--brand-ink);transform:translateY(-1px);transition-duration:var(--m-in)}
-.btn:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
-.btn.big{background:var(--brand);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 28%,transparent)}
-.btn.big:hover{filter:none;background:var(--brand-ink);transform:translateY(-2px)}
-.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{background:var(--sunken);border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
-.btn.is-done,.btn.is-done:hover{background:var(--ok)}
-.top-cta{transition:transform var(--m-out) var(--m-ease),filter var(--m-out)}
-.top-cta:hover{transform:translateY(-1px)}.top-cta:active,.icon-btn:active{transform:translateY(1px) scale(.985)}
-/* linked cards lift 2px, border darkens a step */
-ol.path a,.lcard{transition:transform 120ms var(--m-ease),border-color 120ms,box-shadow 120ms}
-ol.path a:hover,.lcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--line));box-shadow:0 10px 24px rgba(16,24,40,.10);transition-duration:180ms}
-/* hero: words left, a real photo right */
-.hero{grid-template-columns:minmax(0,1fr) 250px;align-items:stretch}
-.hero .lede{color:color-mix(in srgb,var(--ink) 80%,var(--surface))}
-.hero-photo{margin:0;position:relative;z-index:1;border-radius:16px;overflow:hidden;background:var(--sunken);min-height:300px}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
-.hero-prog{display:flex;align-items:center;gap:12px;margin-top:4px;max-width:420px}
-.hero-prog p{margin:0;font-size:.9rem;color:var(--muted);white-space:nowrap}.hero-prog b{color:var(--ink);font-family:var(--display)}
-.hero-bar{flex:1;height:8px;border-radius:99px;background:var(--sunken);overflow:hidden}
-.hero-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--ok);transition:width .4s}
-@media (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 200px}}
-@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero-photo{min-height:0;aspect-ratio:16/10}.hero-photo img{object-position:50% 40%}}
-/* lesson cards: a real paper or photo on top */
-.lessons{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.lcard{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
-.lcard .ph{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--sunken);border-bottom:1px solid var(--line)}
-.lcard .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform 180ms var(--m-ease)}
-.lcard:hover .ph img{transform:scale(1.03)}
-.lcard .lc-row{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;padding:12px 14px;min-height:52px}
-@media (max-width:480px){.hero-cta .btn{width:100%;justify-content:center}}
-.lcard .n{flex:none}
-@media (max-width:600px){.lessons{grid-template-columns:minmax(0,1fr);gap:10px}.lcard{flex-direction:row;align-items:stretch}.lcard .ph{flex:none;width:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.lcard .lc-row{flex:1;padding:10px 14px}}
-.hero-cta .btn{min-height:52px}
-@media (min-width:821px){nav.rail{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}}
-/* small print people need to read */
-#resetNote{font-size:.9rem;color:color-mix(in srgb,var(--ink) 75%,var(--bg))}
-/* the hero enters once on load: the h1 rises, then the words and buttons, the photo settles */
-@keyframes m-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes m-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes m-settle{from{transform:scale(1.05)}to{transform:none}}
-html.m-enter:not(.m-enter-done) #v-start .hero h1,html.m-enter:not(.m-enter-done) #v-start .hero .pill{animation:m-rise 700ms var(--m-ease) both}
-html.m-enter:not(.m-enter-done) #v-start .hero .lede{animation:m-up 520ms var(--m-ease) 350ms both}
-html.m-enter:not(.m-enter-done) #v-start .hero .hero-cta{animation:m-up 520ms var(--m-ease) 410ms both}
-html.m-enter:not(.m-enter-done) #v-start .hero .hero-prog{animation:m-up 520ms var(--m-ease) 470ms both}
-html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100ms var(--m-ease) both}
-@media (prefers-reduced-motion:reduce){html.m-enter #v-start .hero *{animation:none!important}.btn:hover,.btn:active,.top-cta:hover,ol.path a:hover,.lcard:hover{transform:none}.lcard:hover .ph img{transform:none}}
 </style>
 
-<a class="skip" href="#top" id="skipLink">Skip to the lesson</a>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#start"><img src="brand/ugl-trailer-check-sm.png" alt="UGL Trailer Check" width="84" height="48"><div>Trailer Check Training<small>UGL Dispatch Services</small></div></a>
+    <a class="brand" href="#start"><img src="brand/ugl-trailer-check.png" alt="UGL Trailer Check" width="84" height="48"><div>Trailer Check Training<small>UGL Dispatch Services</small></div></a>
     <nav class="topnav" aria-label="Sections"><a href="#start" data-sec="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#registration" data-sec="registration inspection bol scale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Paperwork</span></a><a href="#kpra" data-sec="kpra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg><span>Route rules</span></a><a href="#video" data-sec="video chassis trailers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Trailer video</span></a><a href="#practice" data-sec="inform practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>Practice</span></a></nav>
     <div class="top-actions">
       <button class="icon-btn search-btn" id="findBtn" type="button" aria-label="Search the whole course" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
@@ -764,9 +702,11 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
         <h1>Learn to check a trailer, step by step</h1>
         <p class="lede">Drivers send us photos of their paperwork and a video of the trailer. You check both and decide: is everything OK, or is something wrong? No trucking experience needed. Every lesson uses real papers and real videos from the job.</p>
         <div class="hero-cta"><a class="btn big" id="continueBtn" href="#registration">Start the course →</a><a class="btn ghost" href="#video">▶ Watch the animated guide</a><span class="hint" id="continueHint"></span></div>
-        <div class="hero-prog" aria-label="Your progress"><div class="hero-bar"><i id="homeBar"></i></div><p><b id="homePct">0%</b> · <span id="homeDone">0 of 9 lessons done</span></p></div>
       </div>
-      <figure class="hero-photo"><img src="img/ex-light-test.jpg" alt="The back of a trailer, filmed by a driver for the walkaround video" width="360" height="640"></figure>
+      <div class="hero-side">
+        <div class="ring-lg"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="trk"/><circle cx="18" cy="18" r="15.5" class="val" id="homeRing"/></svg><div><b id="homePct">0%</b><span>complete</span></div></div>
+        <p class="hint" id="homeDone">0 of 9 lessons done</p>
+      </div>
     </div>
 
     <div class="golden">
@@ -972,7 +912,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     </div>
 
     <h2>Watch: fixing a scale ticket</h2>
-    <video aria-label="Animated guide: fixing the scale ticket" class="wide-vid" src="video/scale-guide.mp4" poster="img/scale-guide.jpg" controls playsinline preload="none"></video>
+    <video aria-label="Animated guide: fixing the scale ticket" class="wide-vid" src="video/scale-guide.mp4" poster="img/scale-guide.jpg" controls playsinline preload="metadata"></video>
 
     <h2>How each slide moves weight</h2>
     <div class="grid2">
@@ -1010,14 +950,14 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <h2>Steer over and the fifth wheel can't slide</h2>
     <div class="grid2">
       <div class="stack"><p>Ask the driver for a photo of the <b>sticker on the driver door</b>. It shows the steer (front) axle rating for that truck. On this Volvo the front axle is rated <b>13,220 lb</b>.</p><p>If the steer weight is under that rating <b>and</b> under the state limit (below), send the photo with the scale ticket and inform the dispatcher or an updater.</p><div class="say-card"><span class="kicker">Ask the driver like this</span><p>"Please send a clear photo of the sticker on your driver door that shows the axle weight ratings."</p></div></div>
-      <div class="docimg"><img width="1400" height="1195" src="img/door-sticker.jpg" alt="Volvo door sticker: front axle rated 5997 kg / 13220 lb" loading="lazy" style="cursor:zoom-in" onclick="window.UGL&&UGL.zoom(this.src)"></div>
+      <div class="docimg"><img src="img/door-sticker.jpg" alt="Volvo door sticker: front axle rated 5997 kg / 13220 lb" loading="lazy" style="cursor:zoom-in" onclick="window.UGL&&UGL.zoom(this.src)"></div>
     </div>
     <h2>Steer axle: every state has its own maximum</h2>
     <div class="grid2">
       <div class="stack"><p>The door sticker is the truck's own rating, but it is <b>not always the final word</b>. Each state has a maximum steer axle weight, and it can be lower than the sticker.</p>
         <ul class="dots"><li>Check the states on the route.</li><li>The steer must be under the <b>sticker rating</b> and under the <b>state limit</b>. <b>The lower number counts.</b></li><li>Example: sticker 13,220, but California allows 12,500. A steer at 12,660 is <b>over</b> in California.</li><li>Over either one: inform.</li></ul>
         <p class="hint">Not sure about a state? Ask the group.</p></div>
-      <figure class="docimg"><img width="654" height="468" src="img/steer-axle-map.jpg" alt="Map of the United States: maximum steering axle weight for each state" loading="lazy" style="cursor:zoom-in" onclick="window.UGL&&UGL.zoom(this.src)"><figcaption class="hint">Maximum steering axle weights by state. Click to zoom.</figcaption></figure>
+      <figure class="docimg"><img src="img/steer-axle-map.jpg" alt="Map of the United States: maximum steering axle weight for each state" loading="lazy" style="cursor:zoom-in" onclick="window.UGL&&UGL.zoom(this.src)"><figcaption class="hint">Maximum steering axle weights by state. Click to zoom.</figcaption></figure>
     </div>
     <div class="rule red"><b class="tag">Can't fix</b><div>Tandems can't slide, or the gross is over <b>80,000</b>: the weight can't be fixed. <b>Inform</b> the dispatcher or an updater right away: the truck has to go back to the shipper to <b>restack the load</b>.</div></div>
     <div class="rule amber"><b class="tag">Fuel first</b><div><b>Check the fuel level before you decide.</b> Diesel weighs about <b>7.1 lb per gallon</b>. Most trucks hold about <b>200 gallons</b> in two tanks, so a full fill-up adds about <b>1,420 lb</b>. The tanks sit just in front of the drive axles, so fuel makes the <b>drives</b> heavier.
@@ -1090,7 +1030,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
 
     <h2>Animated guide</h2>
     <p class="hint">Watch this first (with voice-over, subtitles and sound effects). It shows every part of the trailer check in order, with a good vs inform close-up for each part. Click a chapter to jump straight to it.</p>
-    <video aria-label="Animated guide: the perfect trailer check" id="anim" class="wide-vid" src="video/animated-guide.mp4" poster="img/animated-guide.jpg" controls playsinline preload="none"></video>
+    <video aria-label="Animated guide: the perfect trailer check" id="anim" class="wide-vid" src="video/animated-guide.mp4" poster="img/animated-guide.jpg" controls playsinline preload="metadata"></video>
     <div class="chapters cols" data-video="anim">
       <button data-t="7.0"><span class="t">0:06</span>1 · Meet the trailer</button>
       <button data-t="23.9"><span class="t">0:23</span>2 · The order we check</button>
@@ -1110,7 +1050,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
 
     <h2>The perfect PTI video</h2>
     <div class="player">
-      <video aria-label="Real example: a complete trailer walkaround" id="walk" src="video/perfect-walkaround.mp4" poster="img/ex-light-test.jpg" controls playsinline muted preload="none"></video>
+      <video aria-label="Real example: a complete trailer walkaround" id="walk" src="video/perfect-walkaround.mp4" poster="img/ex-light-test.jpg" controls playsinline muted preload="metadata"></video>
       <div class="stack">
         <p>This is what a <b>complete</b> trailer video looks like, step by step. Learn this order. When a driver's video is missing a step, ask for that step.</p>
         <p class="hint">Most steps are one trailer filmed in daytime with the <b>light test button on</b>. The tires, underneath, mudflap and ABS steps come from other driver videos. A real video is one trailer, filmed in one go.</p>
@@ -1162,12 +1102,12 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <div class="rule info"><b class="tag">Ask like this</b><div><span class="say">"Brother, please send the PTI video for the trailer with the light test button on. We must see all lights working. Also make sure to show brakes, suspension, tires and rims in the video."</span></div></div>
 
     <div class="frames">
-      <figure><img width="540" height="960" src="img/vid-front.jpg" alt="Front of trailer with air lines" loading="lazy"><figcaption><b>Front.</b> Air lines connect here. Front clearance lights are at the top corners.</figcaption></figure>
-      <figure><img width="540" height="960" src="img/vid-gladhands.jpg" alt="Blue glad hand" loading="lazy"><figcaption><b>Blue glad hand</b> = service line. Check the rubber seal.</figcaption></figure>
-      <figure><img width="540" height="960" src="img/vid-gladhand-red.jpg" alt="Red glad hand" loading="lazy"><figcaption><b>Red glad hand</b> = emergency line. The seal should not be cracked or missing.</figcaption></figure>
-      <figure><img width="540" height="960" src="img/vid-rear.jpg" alt="Rear of trailer with lights on" loading="lazy"><figcaption><b>Rear.</b> 3 red ID lights at the top middle and brake/tail lights at the bottom.</figcaption></figure>
-      <figure><img width="540" height="960" src="img/vid-plate.jpg" alt="Plate and plate light" loading="lazy"><figcaption><b>Plate light</b> (white) shines on the plate. Read the plate and compare it with the registration.</figcaption></figure>
-      <figure><img width="540" height="960" src="img/vid-tires.jpg" alt="Trailer tires and side" loading="lazy"><figcaption><b>Tires and side.</b> Look for flat-looking tires, damage and DOT tape along the bottom.</figcaption></figure>
+      <figure><img src="img/vid-front.jpg" alt="Front of trailer with air lines" loading="lazy"><figcaption><b>Front.</b> Air lines connect here. Front clearance lights are at the top corners.</figcaption></figure>
+      <figure><img src="img/vid-gladhands.jpg" alt="Blue glad hand" loading="lazy"><figcaption><b>Blue glad hand</b> = service line. Check the rubber seal.</figcaption></figure>
+      <figure><img src="img/vid-gladhand-red.jpg" alt="Red glad hand" loading="lazy"><figcaption><b>Red glad hand</b> = emergency line. The seal should not be cracked or missing.</figcaption></figure>
+      <figure><img src="img/vid-rear.jpg" alt="Rear of trailer with lights on" loading="lazy"><figcaption><b>Rear.</b> 3 red ID lights at the top middle and brake/tail lights at the bottom.</figcaption></figure>
+      <figure><img src="img/vid-plate.jpg" alt="Plate and plate light" loading="lazy"><figcaption><b>Plate light</b> (white) shines on the plate. Read the plate and compare it with the registration.</figcaption></figure>
+      <figure><img src="img/vid-tires.jpg" alt="Trailer tires and side" loading="lazy"><figcaption><b>Tires and side.</b> Look for flat-looking tires, damage and DOT tape along the bottom.</figcaption></figure>
     </div>
 
     <h2>Every light, in one picture</h2>
@@ -1215,7 +1155,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <div class="checks">
       <div class="check"><h4>Air lines &amp; glad hands</h4><div class="where">Red (emergency) and blue (service) lines at the front.</div><div class="bad">lines are cut or cracked, or the rubber seals are missing or damaged.</div></div>
       <div class="check"><h4>Catwalk lines</h4><div class="where">The air and electrical lines cross the deck behind the cab. They must stay <b>6 in or more above it</b>.</div><div class="bad">a line touching, dragging or resting on the deck.</div></div>
-      <div class="check"><h4><span class="lamp amber"></span>Front clearance <span class="opt">L &amp; R</span></h4><img width="460" height="904" class="spot" src="img/front-clearance.jpg" alt="Arrow pointing to the top front corner of a trailer, where the front clearance light is" loading="lazy"><div class="where">At the <b>top front corners</b> of the trailer, where the front wall meets the roof. One on each side.</div><div class="bad">either one is out.</div></div>
+      <div class="check"><h4><span class="lamp amber"></span>Front clearance <span class="opt">L &amp; R</span></h4><img class="spot" src="img/front-clearance.jpg" alt="Arrow pointing to the top front corner of a trailer, where the front clearance light is" loading="lazy"><div class="where">At the <b>top front corners</b> of the trailer, where the front wall meets the roof. One on each side.</div><div class="bad">either one is out.</div></div>
     </div>
     <h3 class="step-h"><span class="sn">2</span>Sides</h3>
     <div class="checks">
@@ -1244,7 +1184,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <div class="checks">
       <div class="check"><h4>Light test</h4><div class="where">The driver pushes the <b>light test button</b> so every light at the rear can be checked: tail lights on, turn signals and brake lights taking turns.</div><div class="bad">no light test in the video: ask the driver for it.</div></div>
       <div class="check"><h4><span class="lamp red"></span>Tail lights <span class="opt">L &amp; R</span></h4><div class="where">The brake lights and turn signals at the rear, when they're not blinking. They must <b>stay on</b>.</div><div class="bad">any one is out.</div></div>
-      <div class="check"><h4><span class="lamp red"></span>LED dots</h4><img width="600" height="588" class="spot" src="img/led-dots.jpg" alt="Two round LED trailer lights made of many small dots" loading="lazy"><div class="where">Many rear lights are made of small LED dots. <b>At least 50%</b> of the dots must work.</div><div class="bad">fewer than half the dots work, and <b>any</b> dots out: inform, even if the light is on.</div></div>
+      <div class="check"><h4><span class="lamp red"></span>LED dots</h4><img class="spot" src="img/led-dots.jpg" alt="Two round LED trailer lights made of many small dots" loading="lazy"><div class="where">Many rear lights are made of small LED dots. <b>At least 50%</b> of the dots must work.</div><div class="bad">fewer than half the dots work, and <b>any</b> dots out: inform, even if the light is on.</div></div>
       <div class="check"><h4><span class="lamp red"></span>Brake lights &amp; turn signals <span class="opt">L &amp; R</span></h4><div class="where">Same lights at the rear, same color. The driver pushes the <b>light test button</b>: the <b>turn signals and brake lights take turns</b>: turn signals on, then off, then brake lights on, then off, and it repeats. When they're not blinking, they stay on as tail lights.</div><div class="bad">any one doesn't blink.</div></div>
       <div class="check"><h4><span class="lamp red"></span>3 middle rear ID lights</h4><div class="where">Three lights in a row, top middle of the rear.</div><div class="bad">any of the 3 is out.</div></div>
       <div class="check"><h4><span class="lamp red"></span>2 corner rear ID lights</h4><div class="where">Top rear corners. Not every trailer has them.</div><div class="bad">the trailer has them and either one is out. If they are there, both must be on.</div></div>
@@ -1263,10 +1203,10 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
       <video aria-label="Real clip: ABS light self-test" src="video/abs-light.mp4" controls playsinline muted loop preload="metadata" style="max-width:320px"></video>
       <div class="stack">
         <div class="abs-strip">
-          <figure><img width="360" height="640" src="img/abs-0.jpg" alt="ABS light off" loading="lazy"><figcaption>Off</figcaption></figure>
-          <figure><img width="360" height="640" src="img/abs-1.4.jpg" alt="ABS light on" loading="lazy"><figcaption><b>On</b></figcaption></figure>
-          <figure><img width="360" height="640" src="img/abs-2.4.jpg" alt="ABS light still on" loading="lazy"><figcaption>Still on</figcaption></figure>
-          <figure><img width="360" height="640" src="img/abs-3.6.jpg" alt="ABS light off again" loading="lazy"><figcaption><b>Off</b> = good</figcaption></figure>
+          <figure><img src="img/abs-0.jpg" alt="ABS light off" loading="lazy"><figcaption>Off</figcaption></figure>
+          <figure><img src="img/abs-1.4.jpg" alt="ABS light on" loading="lazy"><figcaption><b>On</b></figcaption></figure>
+          <figure><img src="img/abs-2.4.jpg" alt="ABS light still on" loading="lazy"><figcaption>Still on</figcaption></figure>
+          <figure><img src="img/abs-3.6.jpg" alt="ABS light off again" loading="lazy"><figcaption><b>Off</b> = good</figcaption></figure>
         </div>
         <p>The ABS light comes on for a few seconds, then goes off. <b>That is a pass.</b> If it stays on or never comes on → inform.</p>
       </div>
@@ -1283,7 +1223,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Rear locks: twist lock head <b>horizontal</b> (vertical = not locked), lever to the front, pin <b>zip-tied</b>.</span></li><li><span>Front locks, both sides: lever down, pin zip-tied.</span></li><li><span>3 ID lights <b>above the plate</b>; front clearance <b>low</b> on the front corner.</span></li><li><span>Papers: in the holder at the front of the chassis, above the landing gear.</span></li></ul></div></div></header>
 
     <h2>Watch the chassis video</h2>
-    <video aria-label="Animated guide: the container chassis check" id="animCh" class="wide-vid" src="video/chassis-guide.mp4" poster="img/chassis-guide.jpg" controls playsinline preload="none"></video>
+    <video aria-label="Animated guide: the container chassis check" id="animCh" class="wide-vid" src="video/chassis-guide.mp4" poster="img/chassis-guide.jpg" controls playsinline preload="metadata"></video>
     <div class="chapters cols" data-video="animCh">
       <button data-t="6.4"><span class="t">0:06</span>Chassis: sides, front locks, papers</button>
       <button data-t="37.0"><span class="t">0:36</span>Chassis rear: lights and twist locks</button>
@@ -1292,7 +1232,7 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
 
     <h2>What is different on a chassis</h2>
     <div class="checks">
-      <div class="check"><h4>Chassis papers</h4><img width="720" height="612" class="spot" src="img/chassis-papers.jpg" alt="Red circle on the paper holder at the front of a chassis, where the gooseneck meets the frame, above the landing gear" loading="lazy"><div class="where">The chassis registration and inspection papers are kept in the <b>paper holder</b> at the front of the chassis, where the gooseneck meets the frame, just above the landing gear. Ask the driver to open it and send clear photos.</div><div class="bad">no papers in the holder, or the photos are unreadable: ask the driver again.</div></div>
+      <div class="check"><h4>Chassis papers</h4><img class="spot" src="img/chassis-papers.jpg" alt="Red circle on the paper holder at the front of a chassis, where the gooseneck meets the frame, above the landing gear" loading="lazy"><div class="where">The chassis registration and inspection papers are kept in the <b>paper holder</b> at the front of the chassis, where the gooseneck meets the frame, just above the landing gear. Ask the driver to open it and send clear photos.</div><div class="bad">no papers in the holder, or the photos are unreadable: ask the driver again.</div></div>
       <div class="check"><h4>Rear corner locks</h4><div class="where">Look at the <b>twist lock head</b> inside the corner hole: <b>horizontal = locked</b>, <b>vertical = not locked</b>. The lever under the chassis must <b>face the front</b> (toward the truck), and its <b>pin must be zip-tied</b>.</div><div class="bad">a vertical head, a lever pointing back, or no zip tie: not secured. The driver must twist the lock and zip-tie it.</div></div>
       <div class="check"><h4>Front corner locks <span class="opt">both sides</span></h4><div class="where">At the front corners of the chassis. The lever must be <b>down</b>, and its <b>pin zip-tied</b> to hold it down.</div><div class="bad">a lever not down, or a missing zip tie.</div></div>
       <div class="check"><h4><span class="lamp red"></span>3 ID lights</h4><div class="where">Not on top like a trailer: <b>three small lights above the plate</b>, on the chassis light bar.</div><div class="bad">any of the 3 is out.</div></div>
@@ -1370,25 +1310,25 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <h2>The 4 main trailers we deal with</h2>
     <div class="tt-grid">
       <article class="tt-card">
-        <figure class="tt-pic"><img width="533" height="376" src="img/tt-dry-van.jpg" alt="Dry Van trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-dry-van.jpg" alt="Dry Van trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Dry Van Trailer</h3><p>The most common trailer: a closed box, usually 53 ft, with swing doors at the back. It carries general freight, like most Amazon loads.</p>
           <ul class="tt-rec"><li>Closed box, no machine on the front</li><li>Swing doors (sometimes a roll-up door) at the rear</li></ul>
           <p class="tt-chk"><b>What we check:</b> The full walkaround from the Walkaround video lesson: front, sides, tires, mudflaps, underneath, rear, ABS.</p></div>
       </article>
       <article class="tt-card">
-        <figure class="tt-pic"><img width="580" height="296" src="img/tt-reefer.jpg" alt="Reefer trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-reefer.jpg" alt="Reefer trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Reefer Trailer</h3><p>A refrigerated trailer. It keeps the load cold or frozen (food, medicine). The walls are insulated.</p>
           <ul class="tt-rec"><li>A refrigeration unit on the front wall</li><li>A small fuel tank for that unit under the trailer</li></ul>
           <p class="tt-chk"><b>What we check:</b> Same walkaround as a dry van.</p></div>
       </article>
       <article class="tt-card">
-        <figure class="tt-pic"><img width="738" height="394" src="img/tt-flatbed.jpg" alt="Flatbed trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-flatbed.jpg" alt="Flatbed trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Flatbed Trailer</h3><p>An open deck with no walls and no roof. The load is tied down with straps or chains.</p>
           <ul class="tt-rec"><li>Flat open deck</li><li>No doors, so no door or cam check</li></ul>
           <p class="tt-chk"><b>What we check:</b> Same tires, lights, brakes, mudflaps, DOT tape and ABS checks. There are no rear doors to check.</p></div>
       </article>
       <article class="tt-card">
-        <figure class="tt-pic"><img width="900" height="900" src="img/tt-chassis-container.jpg" alt="Chassis Container trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-chassis-container.jpg" alt="Chassis Container trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Chassis Container Trailer</h3><p>A shipping container sitting on a chassis (a frame on wheels). The container is locked to the chassis with twist locks at the corners.</p>
           <ul class="tt-rec"><li>Ribbed steel container on a separate frame</li><li>Twist locks at the corners</li></ul>
           <p class="tt-chk"><b>What we check:</b> Same walkaround, plus the chassis checks: twist locks, zip ties, ID lights above the plate, chassis papers. <a href="#chassis">Open the Chassis lesson →</a></p></div>
@@ -1399,13 +1339,13 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <p class="hint">Box trailers come with swing doors or a roll-up door. We take both, with these rules.</p>
     <div class="tt-grid">
       <article class="tt-card">
-        <figure class="tt-pic"><img width="447" height="447" src="img/door-hinges.jpg" alt="Swing door hinges" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/door-hinges.jpg" alt="Swing door hinges" loading="lazy"></figure>
         <div class="tt-body"><h3>Swing doors</h3><p>Two doors that open outward on hinges. The most common.</p>
           <ul class="tt-rec"><li>Handles locked in their latches, cams in their keepers</li><li><b>Hinges fully secured</b>: every hinge tight, no missing bolts, nothing broken</li></ul>
           <p class="tt-chk"><b>Inform:</b> a loose or broken hinge, or missing bolts.</p></div>
       </article>
       <article class="tt-card">
-        <figure class="tt-pic"><img width="390" height="322" src="img/tt-roll-up.jpg" alt="Trailer with a roll-up door" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-roll-up.jpg" alt="Trailer with a roll-up door" loading="lazy"></figure>
         <div class="tt-body"><h3>Roll-up door</h3><p>One door that rolls up into the roof, like a garage door.</p>
           <ul class="tt-rec"><li>We take it <b>only if it is pre-loaded</b> (loaded before the pickup)</li></ul>
           <p class="tt-chk"><b>Inform:</b> a roll-up door trailer that is not pre-loaded.</p></div>
@@ -1416,35 +1356,35 @@ html.m-enter:not(.m-enter-done) #v-start .hero-photo img{animation:m-settle 1100
     <p class="hint">Less common. Learn to recognize them. We don't take tankers, tri-axle trailers or car haulers (Cottrell EZ) at all.</p>
     <div class="tt-grid three">
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="800" height="800" src="img/tt-tri-axle.jpg" alt="Tri-Axle trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-tri-axle.jpg" alt="Tri-Axle trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Tri-Axle</h3><p>A trailer with 3 axles instead of 2, for heavier loads.</p><p class="tt-how">How to spot it: Count the axles at the back: 3 in a row.</p><p class="tt-flag red"><b>We don't take it at all.</b> A tri-axle trailer: inform.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="547" height="366" src="img/tt-tanker.jpg" alt="Tanker trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-tanker.jpg" alt="Tanker trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Tanker</h3><p>A round tank that carries liquids: water, milk, oil, fuel, chemicals.</p><p class="tt-how">How to spot it: Round, shiny tank with valves and hoses.</p><p class="tt-flag red"><b>We don't take it at all.</b> Loaded or empty: inform.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="555" height="420" src="img/tt-frac-tank.jpg" alt="Frac Tank trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-frac-tank.jpg" alt="Frac Tank trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Frac Tank</h3><p>A large steel tank on wheels that holds water or fluids at oil and gas sites. It is not a tanker.</p><p class="tt-how">How to spot it: Big box-shaped steel tank, often with stairs on the side.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="738" height="210" src="img/tt-step-deck.jpg" alt="Step Deck trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-step-deck.jpg" alt="Step Deck trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Step Deck</h3><p>A flatbed with two levels: a short upper deck at the front and a lower main deck, for taller loads.</p><p class="tt-how">How to spot it: A step down in the deck behind the front.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="736" height="416" src="img/tt-dry-bulk.jpg" alt="Dry Bulk (Pneumatic) trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-dry-bulk.jpg" alt="Dry Bulk (Pneumatic) trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Dry Bulk (Pneumatic)</h3><p>A tank with cone-shaped hoppers for dry loads like cement, sand, flour or plastic pellets. It unloads with air pressure.</p><p class="tt-how">How to spot it: Tank with hoppers (cones) underneath.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="738" height="414" src="img/tt-rgn.jpg" alt="RGN (Removable Gooseneck) trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-rgn.jpg" alt="RGN (Removable Gooseneck) trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>RGN (Removable Gooseneck)</h3><p>A low trailer for heavy machinery. The front (the gooseneck) comes off so the deck drops to the ground and equipment drives on.</p><p class="tt-how">How to spot it: Very low deck and a big gooseneck at the front.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="738" height="406" src="img/tt-conestoga.jpg" alt="Conestoga trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-conestoga.jpg" alt="Conestoga trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Conestoga</h3><p>A flatbed with a tarp cover that slides open and closed on a rolling frame, like a curtain. It protects the load while still loading from the side or top.</p><p class="tt-how">How to spot it: A tarp roof and sides on arched bows, bunched at one end when open.</p></div>
       </article>
       <article class="tt-card sm">
-        <figure class="tt-pic"><img width="900" height="350" src="img/tt-cottrell.jpg" alt="Cottrell EZ car hauler trailer" loading="lazy"></figure>
+        <figure class="tt-pic"><img src="img/tt-cottrell.jpg" alt="Cottrell EZ car hauler trailer" loading="lazy"></figure>
         <div class="tt-body"><h3>Cottrell EZ (car hauler)</h3><p>An open trailer with two decks and hydraulic ramps, built to carry cars.</p><p class="tt-how">How to spot it: An open steel frame with ramps, chains and hydraulic posts. No walls, no box.</p><p class="tt-flag red"><b>We don't take it at all.</b> A car hauler: inform.</p></div>
       </article>
     </div>
@@ -1841,14 +1781,14 @@ function paintProgress(){
   $$('.rail a').forEach(a=>a.classList.toggle('done',done.has(a.dataset.l)));
   const n=LESSONS.filter(l=>done.has(l)).length, pct=Math.round(n/LESSONS.length*100), C=2*Math.PI*15.5;
   $('#progText').textContent=`${n} of ${LESSONS.length} lessons done`;$('#progPct').textContent=pct+'%';
-  [['#progRing']].forEach(([id])=>{const r=$(id);if(r){r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-n/LESSONS.length)}});
-  if($('#homePct')){$('#homePct').textContent=pct+'%';$('#homeBar').style.width=pct+'%';$('#homeDone').textContent=`${n} of ${LESSONS.length} lessons done`}
+  [['#progRing'],['#homeRing']].forEach(([id])=>{const r=$(id);if(r){r.style.strokeDasharray=C;r.style.strokeDashoffset=C*(1-n/LESSONS.length)}});
+  if($('#homePct')){$('#homePct').textContent=pct+'%';$('#homeDone').textContent=`${n} of ${LESSONS.length} lessons done`}
   const next=LESSONS.find(l=>!done.has(l));
   const tc=$('#topContinue');if(tc){tc.href=next?'#'+next:'#cheatsheet';tc.textContent=next?(n>0?'Continue →':'Start →'):'Cheat sheet →'}
   const cb=$('#continueBtn');if(cb){if(!next){cb.href='#cheatsheet';cb.textContent='Open the cheat sheet →';$('#continueHint').textContent='You finished every lesson 🎉'}
     else{const a=$(`.rail a[data-l="${next}"] .t`);cb.href='#'+next;cb.textContent=(n>0?'Continue: ':'Start: ')+(a?a.textContent:next)+' →'}}
   const lc=$('#lessonCards');if(lc){lc.innerHTML=LESSONS.map(l=>{const a=$(`.rail a[data-l="${l}"]`);
-    return `<a class="lcard ${done.has(l)?'done':''}" href="#${l}"><span class="ph"><img src="img/lc/${l}.jpg" alt="" width="560" height="315"></span><span class="lc-row"><span class="n">${done.has(l)?'✓':a.querySelector('.n').textContent}</span><b>${a.querySelector('.t').innerHTML}</b></span></a>`}).join('')}
+    return `<a class="lcard ${done.has(l)?'done':''}" href="#${l}"><span class="n">${done.has(l)?'✓':a.querySelector('.n').textContent}</span><b>${a.querySelector('.t').innerHTML}</b></a>`}).join('')}
 }
 function sheetOpen(){return document.body.classList.contains('sheet-open')}
 function openSheet(){if(document.body.classList.contains('no-sheet'))return;const d=$('#v-cheatsheet');d.style.top=$('.top').getBoundingClientRect().bottom+'px';document.body.classList.add('sheet-open');d.setAttribute('aria-hidden','false');$$('.rail a[data-l="cheatsheet"],.icon-btn[href="#cheatsheet"]').forEach(a=>a.classList.add('on'))}
@@ -1866,7 +1806,6 @@ function route(){
 }
 $$('[data-done]').forEach(b=>b.onclick=()=>{const l=b.dataset.done;done.add(l);store.set('ugl-done',[...done]);paintProgress();const i=LESSONS.indexOf(l);const t=$(`.rail a[data-l="${l}"] .t`);toast(`✓ ${t?t.textContent:'Lesson'} done · ${done.size>=LESSONS.length?'every lesson finished':LESSONS.filter(x=>done.has(x)).length+' of '+LESSONS.length}`);location.hash=LESSONS[i+1]||'cheatsheet'});
 window.addEventListener('hashchange',route);
-$('#skipLink').onclick=e=>{e.preventDefault();const v=$$('main .view').find(x=>!x.hidden),h=v&&v.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus()}};
 $$('a[href="#cheatsheet"].icon-btn,.rail a[data-l="cheatsheet"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sheetOpen()?closeSheet():openSheet()}));
 $('#sheetClose').onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen()&&$('#pal').hidden)closeSheet()});
@@ -2036,7 +1975,7 @@ function quiz(){
     bindChips();$('#qAgain').onclick=startQuiz;return}
   const it=Q[order[qi]];
   box.innerHTML=`<div class="stack">${chips}<div class="qnav"><span class="qnum">Question ${qi+1} of ${n} · ${it.t}</span><span class="qnum">Score ${score}</span></div><div class="qbar"><i style="width:${qi/n*100}%"></i></div>
-   <div class="q ${it.img||it.vid?'has-img':''}">${it.vid?`<video src="${it.vid}" controls muted playsinline loop preload="none" aria-label="Question video"></video>`:it.img?`<img src="${it.img}" alt="Question picture" title="Click to zoom">`:''}<div class="stack"><h3>${it.q}</h3><div class="answers">${it.a.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('')}</div><div class="explain" hidden></div><div class="qnav"><span></span><button class="btn" id="qNext" hidden>${qi===n-1?'See result':'Next question →'}</button></div></div></div></div>`;
+   <div class="q ${it.img||it.vid?'has-img':''}">${it.vid?`<video src="${it.vid}" controls muted playsinline loop preload="metadata" aria-label="Question video"></video>`:it.img?`<img src="${it.img}" alt="Question picture" title="Click to zoom">`:''}<div class="stack"><h3>${it.q}</h3><div class="answers">${it.a.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('')}</div><div class="explain" hidden></div><div class="qnav"><span></span><button class="btn" id="qNext" hidden>${qi===n-1?'See result':'Next question →'}</button></div></div></div></div>`;
   bindChips();
   if(it.img)$('.q img',box).onclick=e=>zoom(e.target.src);
   $$('.answers button',box).forEach(b=>b.onclick=()=>{
