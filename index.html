@@ -644,6 +644,12 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .b-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media (max-width:600px){.b-sliders{grid-template-columns:minmax(0,1fr)}.b-bar{grid-template-columns:56px minmax(0,1fr) 72px}.b-bar .bl{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.spread-svg{width:100%;max-width:640px;height:auto;display:block;margin:6px 0 14px}
+.spread-svg .sp-tr rect{fill:color-mix(in srgb,var(--ink) 60%,transparent)}.spread-svg .sp-tr circle{fill:var(--ink);stroke:var(--surface);stroke-width:5}
+.spread-svg .sp-dim{stroke:var(--muted);stroke-width:2;fill:none}
+.spread-svg text{font-family:var(--body);fill:var(--ink)}.spread-svg .sp-t{font-size:15px;fill:var(--muted)}
+.spread-svg .sp-h{font-size:17px;font-weight:700}.spread-svg .sp-big{font-family:var(--display);font-size:24px;font-weight:800}.spread-svg .sp-big.ok{fill:var(--ok)}
 </style>
 
 <header class="top">
@@ -828,7 +834,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <header class="lhead"><span class="lico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8zM6 5.5H5v15h14v-15h-1"/><path d="M9 13l2 2 4-4"/></svg></span><div class="lhead-body"><div class="lesson-meta"><span class="pill">Lesson 2 of 9</span><span>Paperwork</span></div>
     <h1>Annual inspection</h1>
     <p class="lede">Every trailer needs a safety inspection once a year. The driver shows it to you as a paper, a sticker on the trailer, or both.</p>
-    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Dated within the <b>last 12 months</b>.</span></li><li><span>It must show the trailer <b>passed</b>.</span></li><li><span>It must be <b>filled in and signed</b>.</span></li><li><span>The <b>VIN must match</b> the registration VIN.</span></li><li><span>On a <b>sticker</b>, only the <b>date</b> matters.</span></li><li><span>The <b>manufacturer plate</b> is only needed when you have to check the VIN, not every time.</span></li><li><span>A valid <b>sticker</b> means it can roll, but we still need the <b>paper</b>: ask dispatch or the updaters to request it from the broker.</span></li></ul></div></div></header>
+    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Dated within the <b>last 12 months</b>.</span></li><li><span>It must show the trailer <b>passed</b>. No pass box on the paper? Then every section must be <b>checked OK</b>.</span></li><li><span>It must be <b>filled in and signed</b>.</span></li><li><span>The <b>VIN must match</b> the registration VIN.</span></li><li><span>On a <b>sticker</b>, only the <b>date</b> matters.</span></li><li><span>The <b>manufacturer plate</b> is only needed when you have to check the VIN, not every time.</span></li><li><span>A valid <b>sticker</b> means it can roll, but we still need the <b>paper</b>: ask dispatch or the updaters to request it from the broker.</span></li></ul></div></div></header>
     <div class="rule ok"><b class="tag">Key rule</b><div><strong>Sticker = OK to roll. Paper is still needed.</strong> If the driver only has a valid sticker, the trailer can roll, but ask the dispatcher or an updater to request the inspection paper from the broker.</div></div>
     <div class="things">
       <div class="thing"><b>1 · Date</b><span>Within the last 12 months. Older than that = expired → inform.</span></div>
@@ -836,12 +842,13 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <div class="thing"><b>3 · It's this trailer</b><span>The <b>VIN must match</b> the registration VIN, character by character. A matching unit # or plate is not enough.</span></div>
       <div class="thing"><b>4 · Filled and signed</b><span>The paper must be <b>filled in</b> (not blank) and <b>signed</b> by the inspector. Blank or not signed → inform.</span></div>
     </div>
+    <div class="rule info"><b class="tag">No "passed" on the paper?</b><div>Some papers have no <b>Passed / Failed</b> box at all. Then check the <b>sections</b>: every item must be marked <b>OK</b>, <b>Pass</b>, ✓ or <b>NA</b>. If every section is checked OK and the paper is signed, it passed. Any item marked <b>Fail</b>, <b>Defect</b> or "needs repair" (and not repaired) → inform. Sections left empty → ask for a clearer photo, or inform.</div></div>
     <h2>Try it: is the inspection still valid?</h2>
     <div class="card stack checker">
       <p class="hint">Type the inspection date from the paper or the sticker. It is valid for 12 months from that date.</p>
       <div class="form">
         <label class="f">Inspection date<input id="inspDate" type="date"></label>
-        <label class="f">Says PASSED?<select id="inspPass"><option value="1">Yes</option><option value="0">No / can't see</option></select></label>
+        <label class="f">Passed? (or every section checked OK)<select id="inspPass"><option value="1">Yes</option><option value="0">No / can't see</option></select></label>
       </div>
       <div id="inspOut" class="result"></div>
     </div>
@@ -902,12 +909,12 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <header class="lhead"><span class="lico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><div class="lhead-body"><div class="lesson-meta"><span class="pill">Lesson 4 of 9</span><span>Paperwork</span></div>
     <h1>Scale tickets: balance the axles</h1>
     <p class="lede">Every load over 30,000 lb goes to a certified scale, like a CAT Scale or a QT (QuikTrip) scale. If one axle is over its limit and the gross is under 80,000, the driver can fix it by sliding. Your job is to read the ticket and tell the driver exactly what to slide.</p>
-    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Limits: steer <b>12,000</b> · drive <b>34,000</b> · trailer <b>34,000</b> · gross <b>80,000</b>.</span></li><li><span>Always slide the <b>tandems first</b>. The fifth wheel only if needed.</span></li><li><span>Steer over and the fifth wheel can't slide: ask for the <b>driver door sticker</b> photo, and check the state's max steer weight. <b>The lower one counts.</b></span></li><li><span><b>Check the fuel level first.</b> Diesel ≈ 7.1 lb/gal; 200 gal ≈ 1,420 lb on the drives. Low fuel: leave room. Full tank and legal: leave it as it is.</span></li><li><span>Can't slide any more to make room? <b>Tag the fuel team</b> with a max fuel level.</span></li><li><span>Tandems can't slide, or gross over 80,000: <b>inform</b>. The load goes back to the shipper to be restacked.</span></li></ul></div></div></header>
+    <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Limits: steer <b>12,000</b> · drive <b>34,000</b> · trailer <b>34,000</b> · gross <b>80,000</b>.</span></li><li><span><b>Spread axle</b> trailer (the two axles about <b>10 ft</b> apart): the trailer can carry up to <b>40,000</b>. The gross is still 80,000.</span></li><li><span>Always slide the <b>tandems first</b>. The fifth wheel only if needed.</span></li><li><span>Steer over and the fifth wheel can't slide: ask for the <b>driver door sticker</b> photo, and check the state's max steer weight. <b>The lower one counts.</b></span></li><li><span><b>Check the fuel level first.</b> Diesel ≈ 7.1 lb/gal; 200 gal ≈ 1,420 lb on the drives. Low fuel: leave room. Full tank and legal: leave it as it is.</span></li><li><span>Can't slide any more to make room? <b>Tag the fuel team</b> with a max fuel level.</span></li><li><span>Tandems can't slide, or gross over 80,000: <b>inform</b>. The load goes back to the shipper to be restacked.</span></li></ul></div></div></header>
 
     <div class="limits">
       <div class="limit"><span class="lv">12,000</span><b>Steer axle</b><p>Front of the truck.</p></div>
       <div class="limit"><span class="lv">34,000</span><b>Drive axles</b><p>Back of the truck.</p></div>
-      <div class="limit"><span class="lv">34,000</span><b>Trailer axles</b><p>The tandems.</p></div>
+      <div class="limit"><span class="lv">34,000</span><b>Trailer axles</b><p>The tandems. A spread axle: up to <b>40,000</b> (see below).</p></div>
       <div class="limit"><span class="lv" style="color:var(--brand)">80,000</span><b>Gross</b><p>Everything together. Over this, sliding can't help.</p></div>
     </div>
 
@@ -921,8 +928,33 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     </div>
 
     <h2>Practice on real scale tickets</h2>
-    <div class="docs" data-set="scl-1,scl-2,scl-3"></div>
+    <div class="docs" data-set="scl-1,scl-2,scl-3,scl-4"></div>
 
+
+    <h2>Spread axle trailers: up to 40,000</h2>
+    <p>Most trailers have <b>tandems</b>: two axles close together, about 4 ft apart. Some trailers, mostly <b>flatbeds and step decks</b>, have a <b>spread axle</b>: the two axles are far apart, usually about <b>10 ft</b>. The law counts each one as its own single axle (20,000 each), so the trailer can carry more.</p>
+    <svg class="spread-svg" viewBox="0 0 640 210" role="img" aria-label="A closed tandem with axles about 4 ft apart carries 34,000 lb. A spread axle with axles about 10 ft apart carries up to 40,000 lb.">
+      <g class="sp-tr"><rect x="20" y="40" width="270" height="16" rx="3"/><circle cx="200" cy="82" r="20"/><circle cx="250" cy="82" r="20"/></g>
+      <path class="sp-dim" d="M200 118v12M250 118v12M200 124h50"/><text class="sp-t" x="225" y="146" text-anchor="middle">about 4 ft</text>
+      <text class="sp-h" x="155" y="24" text-anchor="middle">Closed tandem</text>
+      <text class="sp-big" x="155" y="186" text-anchor="middle">34,000 lb</text>
+      <g class="sp-tr"><rect x="350" y="40" width="270" height="16" rx="3"/><circle cx="440" cy="82" r="20"/><circle cx="590" cy="82" r="20"/></g>
+      <path class="sp-dim" d="M440 118v12M590 118v12M440 124h150"/><text class="sp-t" x="515" y="146" text-anchor="middle">about 10 ft</text>
+      <text class="sp-h" x="485" y="24" text-anchor="middle">Spread axle</text>
+      <text class="sp-big ok" x="485" y="186" text-anchor="middle">up to 40,000 lb</text>
+    </svg>
+    <div class="tbl-wrap"><table>
+      <tr><th>Space between the two trailer axles</th><th>Trailer limit</th></tr>
+      <tr><td>Up to 8 ft (a normal tandem)</td><td class="lim">34,000</td></tr>
+      <tr><td>Just over 8 ft</td><td class="lim">38,000</td></tr>
+      <tr><td>9 ft</td><td class="lim">39,000</td></tr>
+      <tr><td>10 ft or more (often built at 10 ft 1 in)</td><td class="lim">40,000</td></tr>
+    </table></div>
+    <div class="rule amber"><b class="tag">Watch out</b><div>
+      <ul class="dots"><li>Only the <b>trailer</b> limit changes. Steer <b>12,000</b>, drive <b>34,000</b> and gross <b>80,000</b> stay the same.</li>
+      <li>Check it's really a spread axle: in the video or a photo, the two trailer axles have a big gap between them. A normal tandem over 34,000 is still over.</li>
+      <li>A spread axle usually <b>can't slide</b>. To fix weight, use the fuel or the fifth wheel, or the load goes back to the shipper to restack.</li>
+      <li>Some states have their own rules. Not sure? <b>Ask the group.</b></li></ul></div></div>
     <h2>Try it: scale balancer</h2>
     <div class="card stack balancer">
       <p class="hint">Type the weights from a ticket. The balancer suggests the fix, tandems first, and writes the message for the driver. Or move the sliders yourself.</p>
@@ -936,6 +968,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <div class="b-opts">
         <label><input type="checkbox" id="bCanT" checked> Tandems can slide</label>
         <label><input type="checkbox" id="bCanF" checked> Fifth wheel can slide</label>
+        <label><input type="checkbox" id="bSpread"> Spread axle trailer (40,000)</label>
         <span class="b-ex">Load a ticket: <button type="button" data-t="12660,33520,31320,50">Ticket 1</button><button type="button" data-t="10700,32580,34840,80">Ticket 2</button><button type="button" data-t="10940,35000,30520,50">Ticket 3</button><button type="button" data-t="11200,33900,33600,30">No room for fuel</button><button type="button" data-t="11300,34900,35200,50">Over 80,000</button></span>
       </div>
       <div class="b-bars" id="bBars"></div>
@@ -1446,7 +1479,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <div class="sheet-find"><label for="sheetFind">Find a rule</label><input id="sheetFind" type="search" placeholder="Try: PSI, KPRA, zip tie, sticker, fuel" autocomplete="off"><span class="hint" id="sheetCount" role="status"></span></div>
     <div class="sheet" id="sheet">
       <div class="card"><h3>Registration</h3><ul class="dots"><li>Plate · VIN · Expiry</li><li>"NO EXPIRY" / "PERMANENT" = valid</li><li>Expired → inform · empty expiry box = valid · application receipt = accepted</li><li>Temporary permit: valid until its date, <b>inform</b> about the expiration</li><li><b>No plate = can't roll</b>, in any situation</li><li>VIN: 17 characters, no I, O or Q</li></ul></div>
-      <div class="card"><h3>Annual inspection</h3><ul class="dots"><li>Within the last 12 months</li><li>Says PASSED</li><li>Filled in and signed</li><li><b>VIN must match</b> the registration</li><li><b>Sticker = OK to roll</b>, but request the paper from the broker</li></ul></div>
+      <div class="card"><h3>Annual inspection</h3><ul class="dots"><li>Within the last 12 months</li><li>Says PASSED, or every section is checked OK</li><li>Filled in and signed</li><li><b>VIN must match</b> the registration</li><li><b>Sticker = OK to roll</b>, but request the paper from the broker</li></ul></div>
       <div class="card"><h3>Bill of lading</h3><ul class="dots"><li>Total weight · Hazmat · Destination · Date</li><li><b>Hazmat → inform immediately</b></li><li>Over 30,000 lb → certified scale (CAT or QT)</li><li>Date should be today</li><li>Empty trailer → no BOL needed</li></ul></div>
       <div class="card"><h3>KPRA limits</h3><ul class="dots"><li><b>40'</b> CA</li><li><b>40'6"</b> MI (min 37'6")</li><li><b>41'</b> AL DC FL MD NC NH NJ PA RI SC TN VA VT</li><li><b>42'6"</b> IL Class III: smaller roads (45'6" on Class I/II: Interstates, tollways, approved state highways)</li><li><b>43'</b> CT IN ME MN NY WI</li></ul></div>
       <div class="card"><h3>California</h3><ul class="dots"><li>KPRA max 40 ft</li><li>Going to or in CA with <b>no side skirts</b> → inform</li></ul></div>
@@ -1455,7 +1488,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <div class="card"><h3>Catwalk + underneath</h3><ul class="dots"><li>Air and electrical lines <b>6 in or more above the catwalk</b>, never touching</li><li>Brake pad <b>at least 1/4 in</b>, no cracks, no oil</li><li>Air bags full, checked down to their base; shocks dry; spring leaves not cracked or shifted; brake chambers tight</li><li>Hubs dry, hub caps whole (no oil on the rims)</li><li>Lines and wires underneath held by clips or support springs, on their own path: not crossed, twisted, hanging or cut</li><li><b>All 4 slider pins fully in</b> · a pin out = <b>URGENT</b>, inform right away</li></ul></div>
       <div class="card"><h3>Rear doors</h3><ul class="dots"><li>Closed and secured</li><li>Every handle locked in its latch</li><li>Lock rod cams inside their keepers (top of the doors)</li><li><b>Hinges fully secured</b></li><li>Roll-up door: only if pre-loaded</li><li>Upper corner tape is white</li></ul></div>
       <div class="card"><h3>Lights</h3><ul class="dots"><li>Front clearance L/R</li><li>Side marker L/R · side clearance L/R</li><li>ABS: on, then off</li><li>Tail lights L/R: on · brake + turn L/R: blinking (light test button) · plate light (white)</li><li>3 middle rear ID</li><li>2 corner rear ID: if there, both on</li><li><b>LED dots: at least 50% working</b> · any dots out → inform, even if the light is on</li></ul></div>
-      <div class="card"><h3>Scale and fuel</h3><ul class="dots"><li>Limits: steer <b>12,000</b> · drive <b>34,000</b> · trailer <b>34,000</b> · gross <b>80,000</b></li><li><b>Fuel first:</b> diesel ≈ 7.1 lb/gal · 200 gal ≈ 1,420 lb, all on the drives</li><li>Tandems first (≈ 250 lb per hole; 250–400 depending on the trailer) · fifth wheel only if needed (≈ 500 lb per notch)</li><li>Steer over, fifth wheel can't slide → driver door sticker photo, and check the <b>state's max steer weight</b>: the lower one counts</li><li>Can't slide enough for fuel → <b>tag the fuel team</b> with a max fuel level</li><li>Tandems can't slide, or gross over 80,000 → inform: back to the shipper to restack</li></ul></div>
+      <div class="card"><h3>Scale and fuel</h3><ul class="dots"><li>Limits: steer <b>12,000</b> · drive <b>34,000</b> · trailer <b>34,000</b> · gross <b>80,000</b></li><li><b>Spread axle</b> trailer (axles about 10 ft apart): trailer up to <b>40,000</b></li><li><b>Fuel first:</b> diesel ≈ 7.1 lb/gal · 200 gal ≈ 1,420 lb, all on the drives</li><li>Tandems first (≈ 250 lb per hole; 250–400 depending on the trailer) · fifth wheel only if needed (≈ 500 lb per notch)</li><li>Steer over, fifth wheel can't slide → driver door sticker photo, and check the <b>state's max steer weight</b>: the lower one counts</li><li>Can't slide enough for fuel → <b>tag the fuel team</b> with a max fuel level</li><li>Tandems can't slide, or gross over 80,000 → inform: back to the shipper to restack</li></ul></div>
       <div class="card"><h3>Team rules</h3><ul class="dots"><li>Not sure → ask the group</li><li>Sure → tell the <b>dispatcher</b> or an <b>updater</b>, who inform the broker (ROC for Amazon)</li><li>Issues or not → create the <b>ticket</b> on the Trailer Check website</li><li>Never write <b>gtg</b>: only the dispatcher says G2G</li><li>Missing a part → ask or call the driver</li></ul></div>
       <div class="card"><h3>Trailer types</h3><ul class="dots"><li>Main: Dry Van · Reefer · Flatbed · Chassis Container</li><li><b>Tankers: we don't take them at all</b> (loaded or empty)</li><li><b>Tri-axle: we don't take them at all</b></li><li><b>Car haulers (Cottrell EZ): we don't take them at all</b></li></ul></div>
       <div class="card"><h3>Chassis (intermodal)</h3><ul class="dots"><li>Papers: holder at the front of the chassis, above the landing gear</li><li>Rear locks: head horizontal (vertical = not locked), lever to the front, pin zip-tied</li><li>Front locks (both sides): lever down, pin zip-tied</li><li>3 ID lights above the plate</li><li>Front clearance low on the front corner</li><li>ABS under the side, near the rear</li></ul></div>
@@ -1779,6 +1812,17 @@ const DOCS={
     {k:'Drive axle',v:'35,000 lb (limit 34,000)',b:[45,46.7,30,4.6],t:'bad'},
     {k:'Trailer axle',v:'30,520 lb',b:[45,52.3,30,4.6],t:'good'},
     {k:'Gross weight',v:'76,460 lb',b:[45,57,30,4.6],t:'good'}]},
+ 'scl-4':{tab:'QT ticket: all good',img:'img/scale-qt.jpg',tone:'good',
+   verdict:'<b>OK.</b> A <b>QuikTrip (QT)</b> certified scale ticket. Every axle is under its limit and the gross is 66,020, under 80,000. The drives have lots of room left for fuel. Nothing to slide.',
+   fields:[
+    {k:'Steer axle',v:'11,600 lb (limit 12,000)',b:[6.3,85.2,20.5,2.5],t:'good'},
+    {k:'Drive axle',v:'24,440 lb (limit 34,000)',b:[6.3,87.6,20.5,2.5],t:'good'},
+    {k:'Trailer axle',v:'29,980 lb (limit 34,000)',b:[6.3,90.1,20.5,2.5],t:'good'},
+    {k:'Gross weight',v:'66,020 lb (limit 80,000)',b:[6.3,92.5,20.5,2.5],t:'good',n:'Over 30,000, so a certified scale ticket is needed: this is it.'},
+    {k:'Certified scale',v:'QuikTrip Corporation',b:[6.5,25,32,5.5],t:'good',n:'QT, like CAT, is a certified scale.'},
+    {k:'Date',v:'12/02/26',b:[6.8,56.3,6,2.2],t:'good',n:'Weighed after loading, for this load.'},
+    {k:'Tractor / Trailer',v:'2726 / 636',b:[6.8,68.6,8,4],t:'good',n:'Should match the truck and the trailer.'},
+    {k:'Location',v:'QuikTrip 8688, St. Peters, MO',b:[6.5,75.5,12,6.5],t:'good'}]},
  'bol-homedepot':{tab:'Home Depot BOL',img:'img/bol-homedepot.jpg',tone:'bad',
    verdict:'<b>Inform immediately: HAZMAT.</b> There is an X in the HM column and the UN numbers are for acetone and a corrosive liquid. The total load is 27,477.7 lb, under 30,000. Fargo, ND has no KPRA rule. It was printed 11/16, so if that is not today, mention it too.',
    fields:[
@@ -1905,7 +1949,8 @@ if(!location.hash){const last=store.get('ugl-last',null);if(last&&ALL.includes(l
   };
   el('bCopy').onclick=()=>{if(!msg){el('bCopied').textContent='Nothing to send yet';return}navigator.clipboard.writeText(msg).then(()=>el('bCopied').textContent='Copied').catch(()=>el('bCopied').textContent=msg);setTimeout(()=>el('bCopied').textContent='',3000)};
   document.querySelectorAll('.b-ex button').forEach(b=>b.onclick=()=>{const [a,c,d,fu]=b.dataset.t.split(',');el('bSteer').value=a;el('bDrive').value=c;el('bTrailer').value=d;el('bFuel').value=fu;el('bT').value=0;el('bF').value=0;render()});
-  ['bSteer','bDrive','bTrailer','bFuel','bTank','bT','bF','bCanT','bCanF'].forEach(i=>el(i).addEventListener('input',()=>{fuelTeam=false;render()}));
+  el('bSpread').addEventListener('input',()=>{LIM.trailer=el('bSpread').checked?40000:34000;if(el('bSpread').checked)el('bCanT').checked=false});
+  ['bSteer','bDrive','bTrailer','bFuel','bTank','bT','bF','bCanT','bCanF','bSpread'].forEach(i=>el(i).addEventListener('input',()=>{fuelTeam=false;render()}));
   render();
 })();
 route();paintProgress();
@@ -1945,6 +1990,10 @@ $$('#phrases .copy').forEach(b=>b.onclick=()=>copyText($('#ph'+b.dataset.i).text
 
 /* ---------- quiz ---------- */
 const Q=[
+ {"t": "Scale & KPRA", "q": "A flatbed with a spread axle (the two trailer axles about 10 ft apart). Which ticket is legal?", "a": ["Steer 11,400 · drive 33,200 · trailer 37,400 · gross 82,000", "Steer 11,400 · drive 31,200 · trailer 37,400 · gross 80,000", "Steer 11,400 · drive 35,200 · trailer 32,400 · gross 79,000"], "c": 1, "e": "On a spread axle the trailer can carry up to 40,000, so 37,400 is fine, and the gross is exactly 80,000. The others: the gross is over 80,000, or the drives are over 34,000."},
+ {"t": "Scale & KPRA", "q": "Trailer axle 36,800 on a normal dry van (the tandems are close together, about 4 ft apart). Gross 78,900. What do you do?", "a": ["OK: a trailer can carry up to 40,000", "Over: a normal tandem is 34,000. Slide or restack", "OK: only the gross counts"], "c": 1, "e": "40,000 is only for a spread axle (axles about 10 ft apart). A normal tandem is 34,000."},
+ {"t": "Scale & KPRA", "q": "A spread axle flatbed (axles 10 ft apart): steer 11,800 · drive 34,900 · trailer 32,300. What's wrong?", "a": ["Nothing: a spread axle allows 40,000", "The drives are 900 over: the spread axle only changes the trailer limit", "The trailer is over"], "c": 1, "e": "The spread axle only raises the trailer limit. Drives are still 34,000. A spread axle usually can't slide, so use the fuel or the fifth wheel, or restack."},
+ {"t": "Papers", "q": "The inspection paper has no Passed or Failed box. Every section is checked OK or NA, and the inspector signed and dated it 6 months ago. What do you do?", "a": ["Inform: it doesn't say passed", "OK: every section is checked OK and it's signed", "Ask the driver if it passed"], "c": 1, "e": "No pass box? Check the sections. All OK and signed = passed."},
  {"t": "Papers", "img": "img/insp-intermodal.jpg", "q": "This inspection is on an Intermodal Chassis form, but the trailer is a 53 ft van. The plate and the unit # match the registration, and the VIN box is empty. What do you do?", "a": ["Inform: a chassis form is not valid for a van", "OK: the plate and the unit # match", "The form is accepted, but the VIN must match: ask for a photo of the VIN plate"], "c": 2, "e": "The chassis form is accepted for a van. But the VIN must match, and this paper has no VIN, so check it on the VIN plate."},
  {"t": "Papers", "img": "img/reg-oklahoma.jpg", "q": "This Oklahoma registration was issued in February 2016. Is it still valid?", "a": ["No: it is from 2016, inform", "Yes: Reg Expires says Permanent", "Only if the driver has a new one"], "c": 1, "e": "\"Reg Expires: Permanent\" and the plate type is Non-Expiring. The issue date is not an expiry."},
  {"t": "Papers", "img": "img/ex-amazon-plate.jpg", "q": "The VIN plate on the trailer matches the registration VIN. The plate in the video is PF78637, but the registration says P895175. What do you do?", "a": ["OK: the VIN matches, that is enough", "Inform: the plate does not match the registration", "Ask the driver which one is right and accept his answer"], "c": 1, "e": "The VIN matching is required, but a plate that doesn't match the registration is still an issue: inform."},
