@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="brand/ugl-trailer-check.png"></head><body><title>UGL Trailer Check Training</title>
+<meta name="claude:search" content="Training course for checking semi-trailers before they roll. New staff work through 11 lessons on registration, annual inspection, bill of lading, scale tickets, KPRA limits, walkaround videos and chassis, using real papers and videos. It has a VIN compare tool, a KPRA checker, a scale balancer, a message builder, a searchable cheat sheet and a practice test.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +12,7 @@
   --warn:#e09a0f; --warn-ink:#8a5a00; --warn-soft:#fdf1d8;
   --brand:#c4262b; --brand-ink:#a81f24; --brand-soft:#fbe7e7; --navy:#243c48; --silver:#e4e4e4;
   --red:#c62828; --red-soft:#fbe5e3; --ok:#1d7448; --ok-soft:#e0f1e7; --info:#235d9e; --info-soft:#e3edf8;
-  --tape-light:#ffffff;
+  --tape-light:#ffffff; --brand-fill:#c4262b; --on-tone:#ffffff;
   --chat-bg:#dfe6dc; --chat-pane:#ffffff; --bubble-in:#ffffff; --bubble-out:#e1f3c8; --chat-blue:#2f7fd1; --chat-line:#e3e6ea;
   --display:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -22,13 +23,13 @@
   --warn:#f2b23a; --warn-ink:#f2b23a; --warn-soft:#3a2e14;
   --brand:#e5484d; --brand-ink:#ff8a8d; --brand-soft:#3b1b1d; --navy:#1b2d36; --silver:#e4e4e4;
   --red:#ff6b61; --red-soft:#3d1c1a; --ok:#5ccf92; --ok-soft:#163324; --info:#7fb3ee; --info-soft:#17283b;
-  --tape-light:#d8dadc; --chat-bg:#0e1621; --chat-pane:#17212b; --bubble-in:#182533; --bubble-out:#2b5278; --chat-blue:#5ea5e8; --chat-line:#22303d; color-scheme:dark}}
+  --tape-light:#d8dadc; --brand-fill:#cf3237; --on-tone:#10151c; --chat-bg:#0e1621; --chat-pane:#17212b; --bubble-in:#182533; --bubble-out:#2b5278; --chat-blue:#5ea5e8; --chat-line:#22303d; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d1117; --surface:#151b23; --sunken:#1c232d; --ink:#e8edf2; --muted:#9aa6b2; --line:#26303b; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
   --warn:#f2b23a; --warn-ink:#f2b23a; --warn-soft:#3a2e14;
   --brand:#e5484d; --brand-ink:#ff8a8d; --brand-soft:#3b1b1d; --navy:#1b2d36; --silver:#e4e4e4;
   --red:#ff6b61; --red-soft:#3d1c1a; --ok:#5ccf92; --ok-soft:#163324; --info:#7fb3ee; --info-soft:#17283b;
-  --tape-light:#d8dadc; --chat-bg:#0e1621; --chat-pane:#17212b; --bubble-in:#182533; --bubble-out:#2b5278; --chat-blue:#5ea5e8; --chat-line:#22303d; color-scheme:dark}
+  --tape-light:#d8dadc; --brand-fill:#cf3237; --on-tone:#10151c; --chat-bg:#0e1621; --chat-pane:#17212b; --bubble-in:#182533; --bubble-out:#2b5278; --chat-blue:#5ea5e8; --chat-line:#22303d; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -64,7 +65,7 @@ nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-sel
 .rail a.on{background:var(--navy);color:#fff}
 .rail .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex:none;color:var(--muted)}
 .rail a.on .n{border-color:#fff;color:#fff}
-.rail a.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail a.done .n{background:var(--ok);border-color:var(--ok);color:var(--on-tone)}
 
 main{min-width:0}
 section.view{display:flex;flex-direction:column;gap:22px}
@@ -82,13 +83,13 @@ ul.dots{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .rule{display:flex;gap:14px;align-items:flex-start;border-radius:12px;padding:16px 18px;border:1px solid}
 .rule b.tag{font-family:var(--display);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;flex:none;margin-top:2px}
 .rule.red{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
-.rule.red b.tag{background:var(--red);color:#fff}
+.rule.red b.tag{background:var(--red);color:var(--on-tone)}
 .rule.amber{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
 .rule.amber b.tag{background:var(--warn);color:#1b1300}
 .rule.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
-.rule.ok b.tag{background:var(--ok);color:#fff}
+.rule.ok b.tag{background:var(--ok);color:var(--on-tone)}
 .rule.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 35%,transparent)}
-.rule.info b.tag{background:var(--info);color:#fff}
+.rule.info b.tag{background:var(--info);color:var(--on-tone)}
 
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
@@ -151,6 +152,7 @@ td.lim{font-family:var(--display);font-weight:700;font-size:1.15rem;white-space:
 label.f{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:600;color:var(--muted)}
 select,input[type=text],input[type=number],input[type=date],input[type=search],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
 textarea{resize:vertical;min-height:70px}
+.form select,.form input{height:42px}
 .btn{border:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .vin-cmp{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:clamp(.8rem,3.4vw,1.15rem);overflow-x:auto;min-width:0}
@@ -164,7 +166,7 @@ textarea{resize:vertical;min-height:70px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}.seg button{border:0;background:var(--surface);color:var(--muted);padding:5px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}.seg button.on.ok{background:var(--ok);color:var(--surface)}.seg button.on.bad{background:var(--red);color:var(--surface)}.seg button.on.miss{background:var(--warn);color:#1b1300}
 .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
-.live-count{font-size:.9rem;font-variant-numeric:tabular-nums}.c-ok{color:var(--ok)}.c-bad{color:var(--red)}.c-miss{color:var(--warn)}
+.live-count{font-size:.9rem;font-variant-numeric:tabular-nums}.c-ok{color:var(--ok)}.c-bad{color:var(--red)}.c-miss{color:var(--warn-ink)}
 .live .msg{white-space:pre-wrap;word-break:break-word;margin:0;max-height:220px;overflow:auto}
 @media (max-width:900px){.live-body{grid-template-columns:minmax(0,1fr)}.live-side{position:static}}
 /* ---------- UX layer ---------- */
@@ -209,7 +211,7 @@ body.pal-open{overflow:hidden}
 .totop:hover{border-color:var(--brand)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px)}
 .toast.out{opacity:0;transform:translate(-50%,8px)}
-.btn.is-done{background:var(--ok)}.btn .dn{font-weight:800}
+.btn.is-done{background:var(--ok);color:var(--on-tone)}.btn .dn{font-weight:800}
 @media (prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--brand)}.toast,.otp a,.readbar i{transition:none}}
 .tt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tt-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tt-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -224,7 +226,7 @@ body.pal-open{overflow:hidden}
 .tank-rules{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .tr-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .tr-item h3{margin:0 0 4px}.tr-item p{margin:0}.tr-item.red{border-color:var(--red);background:var(--red-soft)}
-.tr-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800}.tr-item.red .tr-n{background:var(--red);color:#fff}
+.tr-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800}.tr-item.red .tr-n{background:var(--red);color:var(--on-tone)}
 @media (max-width:1000px){.tt-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.tt-grid,.tt-grid.three{grid-template-columns:minmax(0,1fr)}}
 .sheet-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0}.sheet-find label{font-weight:700}
@@ -232,7 +234,7 @@ body.pal-open{overflow:hidden}
 .sheet-find input:focus{outline:none;border-color:var(--brand)}
 .sheet li.hit{background:var(--warn-soft,rgba(242,178,58,.18));border-radius:4px}
 .reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
-.btn.amber{background:var(--brand);color:#fff}
+.btn.amber{background:var(--brand-fill);color:#fff}
 .result{border-radius:10px;padding:14px 16px;font-weight:500;border:1px solid var(--line);background:var(--sunken)}
 .result.good{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .result.bad{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
@@ -262,11 +264,11 @@ figcaption b{color:var(--ink)}
 video{width:100%;border-radius:12px;background:#000;border:1px solid var(--line);max-width:100%}
 .chapters{display:flex;flex-direction:column;gap:6px}
 .step-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
-.step-h .sn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:.95rem}
+.step-h .sn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-fill);color:#fff;font-size:.95rem}
 .sub-h{margin:16px 0 8px}
 .lightmap{margin:10px 0 6px}.lightmap svg{width:100%;height:auto;display:block}
-.lightlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px;padding-left:22px;margin:12px 0 6px}
-.chapters.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin:12px 0 4px}
+.lightlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:6px 18px;padding-left:22px;margin:12px 0 6px}
+.chapters.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));margin:12px 0 4px}
 .chapters button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
 .chapters button:hover{border-color:var(--brand)}
 .chapters .t{font-family:var(--mono);font-size:.82rem;color:var(--brand-ink);min-width:3.2em}
@@ -274,16 +276,16 @@ video{width:100%;border-radius:12px;background:#000;border:1px solid var(--line)
 .abs-strip figure img{aspect-ratio:3/4}
 
 /* message builder */
-.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;align-items:start}
 .ig{border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0;display:flex;flex-direction:column;gap:7px;min-width:0}
 .ig legend{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 6px}
-.urg{font-size:.66rem;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:5px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.urg{font-size:.66rem;font-weight:800;letter-spacing:.06em;color:var(--on-tone);background:var(--red);border-radius:5px;padding:1px 5px;margin-left:4px;white-space:nowrap}
 .issues label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;cursor:pointer;line-height:1.4}
 .issues input{margin-top:4px;accent-color:var(--brand)}
 pre.msg{white-space:pre-wrap;font-family:var(--mono);font-size:.88rem;background:var(--sunken);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;min-height:120px;overflow-wrap:anywhere}
 .script{counter-reset:c;display:flex;flex-direction:column;gap:10px;padding:0;margin:0}
 .script li{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.script li::before{counter-increment:c;content:counter(c);width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
+.script li::before{counter-increment:c;content:counter(c);width:30px;height:30px;border-radius:50%;background:var(--brand-fill);color:#fff;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
 .say{display:block;margin-top:4px;padding:8px 12px;border-left:3px solid var(--brand);background:var(--sunken);border-radius:0 8px 8px 0;font-style:italic}
 .phr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .phr span{min-width:0}
@@ -312,8 +314,11 @@ pre.msg{white-space:pre-wrap;font-family:var(--mono);font-size:.88rem;background
 .qmiss{display:flex;flex-direction:column;gap:10px;padding-left:20px;margin:0}.qmiss li{display:flex;flex-direction:column;gap:3px}.qmiss span{color:var(--ok);font-weight:600}.qmiss em{color:var(--muted);font-style:normal;font-size:.92rem}
 
 .lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
-.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:grid;place-items:center;padding:24px;cursor:zoom-out}
-.zoom img{max-height:92vh;max-width:100%;border-radius:8px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:80;display:flex;overflow:auto;padding:24px;cursor:zoom-out;overscroll-behavior:contain}
+.zoom img{margin:auto;flex:none;max-height:calc(100dvh - 48px);max-width:100%;border-radius:8px;cursor:zoom-in}
+.zoom img.big{max-height:none;max-width:none;cursor:zoom-out}
+.zoom-x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.zoom-tip{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:.82rem;padding:6px 14px;border-radius:99px;pointer-events:none;white-space:nowrap}
 .kbd{font-family:var(--mono);font-size:.85em;background:var(--sunken);border:1px solid var(--line);border-radius:4px;padding:0 5px}
 .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 #v-cheatsheet{position:fixed;top:72px;right:0;bottom:0;width:min(480px,100vw);z-index:35;background:var(--bg);border-left:1px solid var(--line);box-shadow:-14px 0 40px rgba(0,0,0,.14);overflow-y:auto;overscroll-behavior:contain;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 18px;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
@@ -491,8 +496,8 @@ circle.val{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;transi
 .rail a .t{flex:1;min-width:0}
 .rail .min{font-size:.75rem;color:var(--muted);font-weight:500}
 .rail a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
-.rail a.on .n{border-color:var(--brand);color:var(--brand)}
-.rail a.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail a.on .n{border-color:var(--brand);color:var(--brand-ink)}
+.rail a.done .n{background:var(--ok);border-color:var(--ok);color:var(--on-tone)}
 section.view{gap:24px}
 .card{border-radius:16px;box-shadow:var(--shadow);border-color:var(--line)}
 .lesson-meta{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);font-weight:600}
@@ -507,7 +512,7 @@ section.view{gap:24px}
 .tbl-wrap{border-radius:14px;box-shadow:var(--shadow)}
 .btn{border-radius:10px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none}
 .btn.ghost{background:var(--surface)}
-.btn.big{padding:14px 22px;font-size:1rem;background:var(--brand);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn.big{padding:14px 22px;font-size:1rem;background:var(--brand-fill);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
 .btn.big:hover{filter:brightness(1.06)}
 .lesson-foot{border-top:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-top:18px}
 /* course home */
@@ -540,7 +545,7 @@ ol.path span:not(.pi){font-size:.88rem;color:var(--muted);line-height:1.45}
 .lcard{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .lcard:hover{border-color:var(--brand)}
 .lcard .n{width:30px;height:30px;border-radius:50%;background:var(--sunken);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--muted)}
-.lcard.done .n{background:var(--ok);color:#fff}
+.lcard.done .n{background:var(--ok);color:var(--on-tone)}
 .lcard b{font-size:.95rem;font-weight:600}
 .lcard .min{font-size:.78rem;color:var(--muted)}
 @media (max-width:1000px){ol.path{grid-template-columns:repeat(2,minmax(0,1fr))}ol.path li::after{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero-side{flex-direction:row}.ring-lg{width:96px;height:96px}.ring-lg b{font-size:1.4rem}}
@@ -579,7 +584,7 @@ ol.path span:not(.pi){font-size:.88rem;color:var(--muted);line-height:1.45}
 .kpra-hero{padding:18px 22px}
 ol.steps4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:k}
 ol.steps4 li{counter-increment:k;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
-ol.steps4 li::before{content:counter(k);width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--display)}
+ol.steps4 li::before{content:counter(k);width:30px;height:30px;border-radius:50%;background:var(--brand-fill);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--display)}
 ol.steps4 b{font-family:var(--display)}
 ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .say-card{background:var(--sunken);border-radius:16px;padding:16px 20px;border-left:4px solid var(--brand)}
@@ -590,7 +595,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .limit p{font-size:.85rem;color:var(--muted)}
 .checker{border-left:4px solid var(--brand)}
 .ca{display:flex;flex-direction:column;gap:8px}
-.ca-n{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--brand)}
+.ca-n{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--brand-ink)}
 @media (max-width:1000px){.golden-steps{grid-template-columns:minmax(0,1fr)}ol.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.lhead{grid-template-columns:minmax(0,1fr);padding:20px}.lico{width:52px;height:52px}ol.steps4{grid-template-columns:minmax(0,1fr)}}
 
@@ -616,7 +621,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);cursor:pointer;text-decoration:none}
 .icon-btn:hover{background:rgba(255,255,255,.16)}
-.top-cta{padding:9px 16px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:0 4px 14px rgba(229,72,77,.35)}
+.top-cta{padding:9px 16px;border-radius:10px;background:var(--brand-fill);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:0 4px 14px rgba(229,72,77,.35)}
 .top-cta:hover{filter:brightness(1.08)}
 @media (min-width:1101px){.topnav svg{display:none}.topnav a{padding-inline:10px}}
 @media (max-width:1100px){.topnav span{display:none}.topnav a{padding:9px}}
@@ -625,7 +630,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 .focus-note{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--info-soft);border:1px solid color-mix(in srgb,var(--info) 30%,transparent);border-radius:14px;padding:12px 16px}
 .focus-note .fn-ico{font-size:1.4rem;line-height:1.2}
 .focus-note p{font-size:.88rem;color:var(--muted);margin-top:6px}
-.fchip{display:inline-block;margin:0 4px 4px 0;padding:2px 10px;border-radius:99px;background:var(--info);color:#fff;font-size:.82rem;font-weight:700}
+.fchip{display:inline-block;margin:0 4px 4px 0;padding:2px 10px;border-radius:99px;background:var(--info);color:var(--on-tone);font-size:.82rem;font-weight:700}
 .limit b{font-family:var(--display)}
 .b-opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem}
 .b-opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
@@ -645,6 +650,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 @media (max-width:600px){.b-sliders{grid-template-columns:minmax(0,1fr)}.b-bar{grid-template-columns:56px minmax(0,1fr) 72px}.b-bar .bl{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+@media (max-width:600px){.rule{flex-direction:column;gap:8px}.rule b.tag{margin-top:0}}
 .spread-svg{width:100%;max-width:640px;height:auto;display:block;margin:6px 0 14px}
 .spread-svg .sp-tr rect{fill:color-mix(in srgb,var(--ink) 60%,transparent)}.spread-svg .sp-tr circle{fill:var(--ink);stroke:var(--surface);stroke-width:5}
 .spread-svg .sp-dim{stroke:var(--muted);stroke-width:2;fill:none}
@@ -773,7 +779,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <tr><td><b>DOT tape</b></td><td>The red and white reflective strip along the sides and back of the trailer.</td></tr>
     </table></div>
     <div class="lesson-foot"><span class="hint">Ready? The first real lesson is about registrations.</span><a class="btn" href="#registration">Start: Registration →</a></div>
-    <p class="reset-row"><button type="button" class="btn ghost" id="resetProgress">Reset my progress</button><span class="hint" id="resetNote">Clears your finished lessons, and practice score on this computer.</span></p>
+    <p class="reset-row"><button type="button" class="btn ghost" id="resetProgress">Reset my progress</button><span class="hint" id="resetNote">Clears your finished lessons and practice test on this computer.</span></p>
   </section>
 
   <!-- ============ FIRST WEEK & TEAM RULES ============ -->
@@ -870,7 +876,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <div class="rule ok"><b class="tag">Key rule</b><div><strong>Sticker = OK to roll. Paper is still needed.</strong> If the driver only has a valid sticker, the trailer can roll, but ask the dispatcher or an updater to request the inspection paper from the broker.</div></div>
     <div class="things">
       <div class="thing"><b>1 · Date</b><span>Within the last 12 months. Older than that = expired → inform.</span></div>
-      <div class="thing"><b>2 · PASSED</b><span>It must say passed (or have the pass box ticked). Failed or blank → inform.</span></div>
+      <div class="thing"><b>2 · PASSED</b><span>It must say passed, or have the pass box ticked. No pass box? See below. Failed → inform.</span></div>
       <div class="thing"><b>3 · It's this trailer</b><span>The <b>VIN must match</b> the registration VIN, character by character. A matching unit # or plate is not enough.</span></div>
       <div class="thing"><b>4 · Filled and signed</b><span>The paper must be <b>filled in</b> (not blank) and <b>signed</b> by the inspector. Blank or not signed → inform.</span></div>
     </div>
@@ -915,7 +921,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <p class="lede">The BOL tells you what's inside the trailer. Every company prints it differently, so again you hunt for the same four things.</p>
     <div class="keypoints"><span class="kicker">Key points</span><ul><li><span>Over <b>30,000 lb</b>: the driver goes to a <b>certified scale</b> (CAT or QT).</span></li><li><span>Any <b>hazmat</b>: inform right away.</span></li><li><span>Note the destination state for KPRA, and check the date is today.</span></li><li><span>Empty trailer: no BOL needed.</span></li></ul></div></div></header>
     <div class="things">
-      <div class="thing"><b>1 · Total weight</b><span>The weight of the whole load. Over <b>30,000 lb</b> → driver goes to a CAT scale.</span></div>
+      <div class="thing"><b>1 · Total weight</b><span>The weight of the whole load. Over <b>30,000 lb</b> → the driver goes to a certified scale (CAT or QT).</span></div>
       <div class="thing"><b>2 · Hazmat</b><span>Any hazmat at all → <b>inform immediately</b>.</span></div>
       <div class="thing"><b>3 · Destination</b><span>City and state. You need the state for the KPRA check.</span></div>
       <div class="thing"><b>4 · Date</b><span>Should be <b>today</b>. Not today → inform.</span></div>
@@ -947,7 +953,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <div class="limit"><span class="lv">12,000</span><b>Steer axle</b><p>Front of the truck.</p></div>
       <div class="limit"><span class="lv">34,000</span><b>Drive axles</b><p>Back of the truck.</p></div>
       <div class="limit"><span class="lv">34,000</span><b>Trailer axles</b><p>The tandems. A spread axle: up to <b>40,000</b> (see below).</p></div>
-      <div class="limit"><span class="lv" style="color:var(--brand)">80,000</span><b>Gross</b><p>Everything together. Over this, sliding can't help.</p></div>
+      <div class="limit"><span class="lv" style="color:var(--brand-ink)">80,000</span><b>Gross</b><p>Everything together. Over this, sliding can't help.</p></div>
     </div>
 
     <h2>Watch: fixing a scale ticket</h2>
@@ -1078,6 +1084,18 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <p><b>How we use it:</b> the last miles to a warehouse are usually on smaller roads, so check against <b>42 ft 6 in</b>. Between 42 ft 6 in and 45 ft 6 in: inform, so dispatch can check the route. Over 45 ft 6 in: inform, it is over on every road.</p>
     </div>
 
+    <h2>Try it: KPRA checker</h2>
+    <div class="card stack checker" id="kpraTool">
+      <p class="hint">Pick the destination state from the BOL and type what the driver's tape shows.</p>
+      <div class="form">
+        <label class="f">Destination state<select id="kState"></select></label>
+        <label class="f">Feet<input id="kFt" type="number" inputmode="numeric" min="0" max="60" step="1" value="41"></label>
+        <label class="f">Inches<input id="kIn" type="number" inputmode="decimal" min="0" max="11.9" step="any" value="4"></label>
+      </div>
+      <div id="kOut" class="result" aria-live="polite"></div>
+      <div id="kAsk" class="stack"><span class="kicker">Ask the driver</span><pre class="msg" id="kMsg" style="min-height:0"></pre><div><button class="btn ghost" type="button" id="kCopy">Copy message</button> <span class="hint" id="kCopied" role="status"></span></div></div>
+    </div>
+
     <h2>California: two rules</h2>
     <div class="grid2">
       <div class="card ca"><span class="ca-n">40 ft</span><h3>KPRA limit</h3><p>The strictest state. Measure kingpin to the center of the last axle.</p></div>
@@ -1097,13 +1115,13 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <p class="hint">Watch this first (with voice-over, subtitles and sound effects). It shows every part of the trailer check in order, with a good vs inform close-up for each part. Click a chapter to jump straight to it.</p>
     <video aria-label="Animated guide: the perfect trailer check" id="anim" class="wide-vid" src="video/animated-guide.mp4" poster="img/animated-guide.jpg" controls playsinline preload="metadata"></video>
     <div class="chapters cols" data-video="anim">
-      <button data-t="7.0"><span class="t">0:06</span>1 · Meet the trailer</button>
+      <button data-t="7.0"><span class="t">0:07</span>1 · Meet the trailer</button>
       <button data-t="23.9"><span class="t">0:23</span>2 · The order we check</button>
       <button data-t="33.5"><span class="t">0:33</span>3 · Front: air lines, glad hands, clearance lights</button>
       <button data-t="57.9"><span class="t">0:57</span>4 · Catwalk: the 6 inch rule</button>
       <button data-t="73.8"><span class="t">1:13</span>5 · Sides: DOT tape, lights, landing gear, skirts, body</button>
       <button data-t="140.5"><span class="t">2:20</span>6 · Tires: tread, air pressure, rims and hubs</button>
-      <button data-t="209.0"><span class="t">3:28</span>7 · Mudflaps</button>
+      <button data-t="209.0"><span class="t">3:29</span>7 · Mudflaps</button>
       <button data-t="230.7"><span class="t">3:50</span>8 · Underneath: brakes, suspension, slider pins</button>
       <button data-t="289.4"><span class="t">4:49</span>9 · Rear: light test, LED dots, plate, doors, hinges</button>
       <button data-t="355.7"><span class="t">5:55</span>10 · Reflective tape at the back</button>
@@ -1300,7 +1318,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
         <p>The ABS light comes on for a few seconds, then goes off. <b>That is a pass.</b> If it stays on or never comes on → inform.</p>
       </div>
     </div>
-    <div class="rule info"><b class="tag">Next</b><div>A <b>container on a chassis</b>? See the next lesson. <b>KPRA</b> is in lesson 6.</div></div>
+    <div class="rule info"><b class="tag">Next</b><div>A <b>container on a chassis</b>? See the next lesson. <b>KPRA</b> is in lesson 5.</div></div>
     <div class="lesson-foot"><a href="#kpra" class="btn ghost">← Back</a><button class="btn" data-done="video">Mark done · Next lesson →</button></div>
   </section>
 
@@ -1315,7 +1333,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <video aria-label="Animated guide: the container chassis check" id="animCh" class="wide-vid" src="video/chassis-guide.mp4" poster="img/chassis-guide.jpg" controls playsinline preload="metadata"></video>
     <div class="chapters cols" data-video="animCh">
       <button data-t="6.4"><span class="t">0:06</span>Chassis: sides, front locks, papers</button>
-      <button data-t="37.0"><span class="t">0:36</span>Chassis rear: lights and twist locks</button>
+      <button data-t="37.0"><span class="t">0:37</span>Chassis rear: lights and twist locks</button>
       <button data-t="76.5"><span class="t">1:16</span>Wrap-up</button>
     </div>
 
@@ -1378,15 +1396,15 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <p class="hint">Tick the issues you found. Copy the message and send it to the dispatcher or an updater in the truck group.</p>
     <div class="card stack">
       <div class="form">
-        <label class="f">Trailer / unit #<input id="mTrailer" type="text" value="GV2201175"></label>
-        <label class="f">Plate<input id="mPlate" type="text" value="PE98411"></label>
-        <label class="f">Destination<input id="mDest" type="text" value="Newark, NJ"></label>
+        <label class="f">Trailer / unit #<input id="mTrailer" type="text" placeholder="e.g. GV2201175" autocomplete="off"></label>
+        <label class="f">Plate<input id="mPlate" type="text" placeholder="e.g. PE98411" autocomplete="off"></label>
+        <label class="f">Destination<input id="mDest" type="text" placeholder="e.g. Newark, NJ" autocomplete="off"></label>
       </div>
       <div class="issues" id="mIssues"></div>
       <div class="result bad" id="mStop" hidden><strong>Urgent: the truck does not roll.</strong>Send this to the dispatcher or an updater right away.</div>
       <label class="f">Extra notes<textarea id="mNotes" placeholder="e.g. Driver says he will slide the tandems and resend the photo"></textarea></label>
       <pre class="msg" id="mOut"></pre>
-      <div><button class="btn amber" id="mCopy">Copy message</button> <span class="hint" id="mCopied" role="status"></span></div>
+      <div><button class="btn amber" id="mCopy">Copy message</button> <button class="btn ghost" type="button" id="mClear">Clear</button> <span class="hint" id="mCopied" role="status"></span></div>
     </div>
 
     <h2>Calling the driver</h2>
@@ -1450,7 +1468,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
   <section class="view" id="v-practice" hidden>
     <header class="lhead"><span class="lico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span><div class="lhead-body"><div class="lesson-meta"><span class="pill">Lesson 11 of 11</span><span>Act and practice</span></div>
     <h1>Practice test</h1>
-    <p class="lede">The test starts with a few <b>basics</b>. After that, every question is <b>hard</b>: real situations where more than one rule applies, and the wrong answers look right. You pass at 80%. The questions come in a new order every time.</p></div></header>
+    <p class="lede">The test starts with a few <b>basics</b>. After that, every question is <b>hard</b>: real situations where more than one rule applies, and the wrong answers look right. You pass at 80%. The questions and the answers come in a new order every time. You can leave and come back: the test continues where you stopped.</p></div></header>
     <div class="card" id="quiz"></div>
   </section>
 
@@ -1564,6 +1582,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
         <div class="live-list" id="liveList"></div>
         <div class="live-side">
           <div class="live-count" id="liveCount"></div>
+          <label class="f">Trailer / unit #<input id="liveUnit" type="text" autocomplete="off" placeholder="e.g. GV2201175"></label>
           <label class="f" for="liveAsk">Ask the driver (parts not shown)</label>
           <pre class="msg" id="liveAsk"></pre>
           <div><button class="btn ghost" type="button" id="liveAskCopy">Copy</button> <span class="hint" id="liveAskNote" role="status"></span></div>
@@ -1938,16 +1957,16 @@ function renderDocs(el){
   const focus=focusList.length?`<div class="focus-note"><span class="fn-ico">🎯</span><div><b>Only look for:</b> ${focusList.map(x=>`<span class="fchip">${x}</span>`).join('')}<p>${fk==='scl'?'Everything else (location, tractor and trailer numbers, fee, signature…) doesn\'t matter for the balance.':fk==='bol'?'Everything else (shipper, carrier, seal, pallets, barcodes…) doesn\'t matter for our check. From the destination you only need the <b>state</b>, for KPRA.':'Everything else on the paper (owner, address, state, make, model, fees, barcodes…) doesn\'t matter for our check. Skip it.'}</p></div></div>`:'';
   el.innerHTML='<div class="stack">'+focus+'<div class="docs-tabs" role="tablist"></div><div class="viewer"><div class="docimg"><img alt=""></div><div class="stack"><div class="verdict"></div><div class="fields"></div><p class="hint">Click the picture to zoom.</p></div></div></div>';
   const tabs=$('.docs-tabs',el), img=$('.docimg img',el), wrap=$('.docimg',el), fl=$('.fields',el), vd=$('.verdict',el);
-  ids.forEach(id=>{const d=DOCS[id];const b=document.createElement('button');b.innerHTML=`<span class="dot ${d.tone}"></span>${d.tab}`;b.onclick=()=>show(id);b.dataset.id=id;tabs.appendChild(b)});
-  img.onclick=()=>zoom(img.src);img.style.cursor='zoom-in';
+  ids.forEach(id=>{const d=DOCS[id];const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=`<span class="dot ${d.tone}"></span>${d.tab}`;b.onclick=()=>show(id);b.dataset.id=id;tabs.appendChild(b)});
+  img.onclick=()=>zoom(img.src,img.alt);img.style.cursor='zoom-in';
   function show(id){cur=id;const d=DOCS[id];
-    $$('button',tabs).forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+    $$('button',tabs).forEach(b=>{b.classList.toggle('on',b.dataset.id===id);b.setAttribute('aria-selected',b.dataset.id===id)});
     img.src=d.img;img.alt=d.tab;vd.className='verdict '+d.tone;vd.innerHTML=d.verdict;
     $$('.box',wrap).forEach(b=>b.remove());fl.innerHTML='';
     d.fields.forEach((f,i)=>{
       const bx=document.createElement('div');bx.className='box '+(f.t==='good'?'good':f.t==='bad'?'bad':'');
       bx.style.cssText=`left:${f.b[0]}%;top:${f.b[1]}%;width:${f.b[2]}%;height:${f.b[3]}%`;bx.innerHTML=`<label>${f.k}</label>`;wrap.appendChild(bx);
-      const fb=document.createElement('button');fb.className='field';
+      const fb=document.createElement('button');fb.className='field';fb.type='button';
       fb.innerHTML=`<span class="dot ${f.t}"></span><span class="k">${f.k}</span><span class="v ${f.mono?'mono':''}">${f.v}</span>${f.n?`<span class="note">${f.n}</span>`:''}`;
       fb.onclick=()=>{const on=!fb.classList.contains('on');$$('.field',fl).forEach(x=>x.classList.remove('on'));$$('.box',wrap).forEach(x=>x.classList.remove('on'));if(on){fb.classList.add('on');bx.classList.add('on')}};
       fl.appendChild(fb);
@@ -1957,12 +1976,22 @@ function renderDocs(el){
 }
 $$('.docs').forEach(renderDocs);
 
-function zoom(src){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${src}" alt="">`;z.onclick=()=>z.remove();document.addEventListener('keydown',function e(ev){if(ev.key==='Escape'){z.remove();document.removeEventListener('keydown',e)}});document.body.appendChild(z)}
+function zoom(src,alt){
+  const back=document.activeElement,z=document.createElement('div');z.className='zoom';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label','Picture');
+  z.innerHTML='<img><button type="button" class="zoom-x" aria-label="Close the picture">✕</button><span class="zoom-tip">Click the picture to zoom in</span>';
+  const im=$('img',z),tip=$('.zoom-tip',z);im.src=src;im.alt=alt||'Enlarged picture';
+  const close=()=>{removeEventListener('keydown',key,true);z.remove();if(back&&back.focus)back.focus({preventScroll:true})};
+  function key(e){if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();$('.zoom-x',z).focus()}}
+  im.onclick=e=>{e.stopPropagation();const b=im.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+    if(im.classList.toggle('big')){im.style.width=Math.max(im.naturalWidth,b.width*2.2)+'px';tip.textContent='Scroll to move · click to zoom out';
+      z.scrollLeft=im.offsetLeft+x*im.offsetWidth-z.clientWidth/2;z.scrollTop=im.offsetTop+y*im.offsetHeight-z.clientHeight/2}
+    else{im.style.width='';tip.textContent='Click the picture to zoom in'}};
+  z.onclick=close;addEventListener('keydown',key,true);document.body.appendChild(z);$('.zoom-x',z).focus()}
 
 /* ---------- routing + progress ---------- */
 const LESSONS=['registration','inspection','bol','scale','kpra','video','chassis','groups','inform','website','practice'];
 const ALL=['start','firstweek',...LESSONS,'trailers','cheatsheet'];
-let done=new Set(store.get('ugl-done',[]));
+let done=new Set(store.get('ugl-done',[]).filter(l=>LESSONS.includes(l)));
 function paintProgress(){
   $$('.rail a').forEach(a=>a.classList.toggle('done',done.has(a.dataset.l)));
   const n=LESSONS.filter(l=>done.has(l)).length, pct=Math.round(n/LESSONS.length*100), C=2*Math.PI*15.5;
@@ -1981,12 +2010,16 @@ function openSheet(){if(document.body.classList.contains('no-sheet'))return;cons
 function closeSheet(){document.body.classList.remove('sheet-open');$('#v-cheatsheet').setAttribute('aria-hidden','true');$$('.rail a[data-l="cheatsheet"],.icon-btn[href="#cheatsheet"]').forEach(a=>a.classList.remove('on'))}
 function route(){
   let h=location.hash.replace('#','');
-  if(h==='cheatsheet'){const prev=store.get('ugl-last','start'),back=prev&&prev!=='cheatsheet'&&ALL.includes(prev)?prev:'start';history.replaceState(null,'','#'+back);openSheet();if(!$('#v-'+back).hidden)return;h=back}
+  if(h==='cheatsheet'){const prev=store.get('ugl-last','start'),back=prev&&!['cheatsheet','practice'].includes(prev)&&ALL.includes(prev)?prev:'start';history.replaceState(null,'','#'+back);document.body.classList.remove('no-sheet');openSheet();if(!$('#v-'+back).hidden)return;h=back}
+  else if(sheetOpen()&&innerWidth<1240)closeSheet();
   if(!ALL.includes(h)||h==='cheatsheet')h='start';
   ALL.forEach(v=>{if(v!=='cheatsheet')$('#v-'+v).hidden=v!==h});
   document.body.classList.toggle('no-sheet',h==='practice');if(h==='practice')closeSheet();
   $$('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.l===h||(a.dataset.l==='cheatsheet'&&sheetOpen())));
   $$('.topnav a').forEach(a=>a.classList.toggle('on',a.dataset.sec.split(' ').includes(h)));
+  $$('.rail a').forEach(a=>{if(a.dataset.l===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const rail=$('nav.rail'),cur=$(`.rail a[data-l="${h}"]`);if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft+=cur.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-cur.offsetWidth)/2;
+  $$('section.view[hidden] video').forEach(v=>v.pause());
   store.set('ugl-last',h);
   window.scrollTo(0,0);
 }
@@ -2009,8 +2042,11 @@ if(!location.hash){const last=store.get('ugl-last',null);if(last&&ALL.includes(l
   const room=()=>Math.round((100-fuelPct())/100*tank()*LBG/10)*10;
   const maxFuel=w=>Math.max(0,Math.min(100,Math.floor((fuelPct()+(LIM.drive-w.drive)/LBG/tank()*100)/10)*10));
   function solveLegal(w){const canT=el('bCanT').checked; let best=null;
-    for(let f=0;f<=0;f++)for(let t=canT?-12:0;t<=(canT?12:0);t++){const r=apply(w,t,f);if(!legal(r))continue;const sc=r.drive*1000+Math.abs(f)*100+Math.abs(t);if(!best||sc<best.sc)best={t,f,sc};}
+    const fs=wheelOnly()&&!legal(w)?6:0;
+    for(let f=-fs;f<=fs;f++)for(let t=canT?-12:0;t<=(canT?12:0);t++){const r=apply(w,t,f);if(!legal(r))continue;const sc=(fs?0:r.drive*1000)+Math.abs(f)*100+Math.abs(t);if(!best||sc<best.sc)best={t,f,sc};}
     return best;}
+  /* a spread axle can't slide, but its fifth wheel still can */
+  const wheelOnly=()=>el('bSpread').checked&&!el('bCanT').checked&&el('bCanF').checked;
   let fuelTeam=false;
   const fuelOk=w=>legal(w)&&w.drive<=LIM.drive-room();
   let msg='';
@@ -2026,8 +2062,8 @@ if(!location.hash){const last=store.get('ugl-last',null);if(last&&ALL.includes(l
       return `<div class="b-bar ${over?'over':''}"><span class="bn">${n}</span><span class="bt"><i style="width:${pct}%"></i></span><b>${f$(v)}</b><span class="bl">/ ${f$(LIM[k])}</span></div>`}).join('');
     const o=el('bOut');
     if(gross>LIM.gross){o.className='result bad';o.innerHTML=`<strong>Gross ${f$(gross)} is over 80,000 → can't fix. Inform.</strong>Sliding only moves weight between axles. Tell the dispatcher or an updater: the truck has to go back to the shipper to restack the load.`;msg='';return}
-    if(fuelOk(w)){o.className='result good';o.innerHTML=`<strong>${!t&&!f?'✓ Legal: leave it as it is':'✓ Legal to roll'}</strong>Steer ${f$(w.steer)} · drive ${f$(w.drive)} · trailer ${f$(w.trailer)}. Fuel at ${+el('bFuel').value||0}%: the drives keep ${f$(LIM.drive-w.drive)} lb of room, ${f$(room())} needed.${t<0?' Tandems went back: check the KPRA again.':''}`;}
-    else if(legal(w)&&fuelTeam){o.className='result warn';o.innerHTML=`<strong>Legal, but the tandems can't make room for a full fill-up → tag the fuel team</strong>Fuel at ${fuelPct()}% needs about ${f$(room())} lb of room; the drives have ${f$(LIM.drive-w.drive)} (≈ ${Math.floor((LIM.drive-w.drive)/LBG)} gal). Ask the fuel team to keep the fuel at <b>${maxFuel(w)}% max</b>.`;}
+    if(fuelOk(w)){o.className='result good';o.innerHTML=`<strong>${!t&&!f?'✓ Legal: leave it as it is':'✓ Legal to roll'}</strong>Steer ${f$(w.steer)} · drive ${f$(w.drive)} · trailer ${f$(w.trailer)}. Fuel at ${fuelPct()}%: the drives keep ${f$(LIM.drive-w.drive)} lb of room, ${f$(room())} needed.${t<0?' Tandems went back: check the KPRA again.':''}`;}
+    else if(legal(w)&&fuelTeam){o.className='result warn';o.innerHTML=`<strong>Legal, but sliding can't make room for a full fill-up → tag the fuel team</strong>Fuel at ${fuelPct()}% needs about ${f$(room())} lb of room; the drives have ${f$(LIM.drive-w.drive)} (≈ ${Math.floor((LIM.drive-w.drive)/LBG)} gal). Ask the fuel team to keep the fuel at <b>${maxFuel(w)}% max</b>.`;}
     else if(legal(w)){o.className='result warn';o.innerHTML=`<strong>Legal now, but no room for fuel</strong>Fuel is at ${fuelPct()}%, so the drives need about ${f$(room())} lb of room (${Math.round((100-fuelPct())/100*tank())} gal × 7.1). They have ${f$(LIM.drive-w.drive)}. Press “Suggest the fix”.`;}
     else{const over=['steer','drive','trailer'].filter(k=>w[k]>LIM[k]).map(k=>`${k} ${f$(w[k]-LIM[k])} over`).join(', ');o.className='result warn';o.innerHTML=`<strong>Still over: ${over}</strong>Press “Suggest the fix”, or move the sliders.`;}
     const parts=[];if(t)parts.push(`slide the tandems ${t>0?'forward':'back'} ${Math.abs(t)} hole${Math.abs(t)>1?'s':''}`);if(f)parts.push(`slide the fifth wheel ${f>0?'forward':'back'} ${Math.abs(f)} notch${Math.abs(f)>1?'es':''}`);
@@ -2037,17 +2073,18 @@ if(!location.hash){const last=store.get('ugl-last',null);if(last&&ALL.includes(l
     const w0=base(), gross=w0.steer+w0.drive+w0.trailer, o=el('bOut');
     if(gross>LIM.gross){el('bT').value=0;el('bF').value=0;render();return}
     fuelTeam=false;
-    let b=fuelOk(w0)?{t:0,f:0}:el('bCanT').checked?solve(w0):null;
-    if(!b){const l=el('bCanT').checked?solveLegal(w0):legal(w0)?{t:0,f:0}:null;if(l){fuelTeam=true;el('bT').value=l.t;el('bF').value=l.f;render();const w=apply(w0,l.t,l.f);if(fuelOk(w)){fuelTeam=false;render();}else msg=(msg?msg+'\n':'')+`@fuel team please keep the fuel at ${maxFuel(w)}% max for this truck`;return}}
+    let b=fuelOk(w0)?{t:0,f:0}:el('bCanT').checked||wheelOnly()?solve(w0):null;
+    if(!b){const l=el('bCanT').checked||wheelOnly()?solveLegal(w0):legal(w0)?{t:0,f:0}:null;if(l){fuelTeam=true;el('bT').value=l.t;el('bF').value=l.f;render();const w=apply(w0,l.t,l.f);if(fuelOk(w)){fuelTeam=false;render();}else msg=(msg?msg+'\n':'')+`@fuel team please keep the fuel at ${maxFuel(w)}% max for this truck`;return}}
     if(!b){el('bT').value=0;el('bF').value=0;render();
       if(w0.steer>LIM.steer&&!el('bCanF').checked&&el('bCanT').checked){o.className='result warn';o.innerHTML=`<strong>Steer over and the fifth wheel can't slide</strong>Ask the driver for a photo of the driver door sticker with the steer axle rating. If the steer is under that rating and under the state's max steer weight (the lower one counts), send the photo with the ticket and inform.`;msg='please send a clear photo of the sticker on your driver door that shows the axle weight ratings';}
-      else{o.className='result bad';o.innerHTML=`<strong>${el('bCanT').checked?'Can\'t fix by sliding':'Tandems can\'t slide'} → inform</strong>Tell the dispatcher or an updater: the truck has to go back to the shipper to restack the load.`;msg='';}
+      else{o.className='result bad';o.innerHTML=`<strong>${el('bCanT').checked||wheelOnly()?'Can\'t fix by sliding':'Tandems can\'t slide'} → inform</strong>Tell the dispatcher or an updater: the truck has to go back to the shipper to restack the load.`;msg='';}
       return}
     el('bT').value=b.t;el('bF').value=b.f;render();
   };
-  el('bCopy').onclick=()=>{if(!msg){el('bCopied').textContent='Nothing to send yet';return}navigator.clipboard.writeText(msg).then(()=>el('bCopied').textContent='Copied').catch(()=>el('bCopied').textContent=msg);setTimeout(()=>el('bCopied').textContent='',3000)};
-  document.querySelectorAll('.b-ex button').forEach(b=>b.onclick=()=>{const [a,c,d,fu]=b.dataset.t.split(',');el('bSteer').value=a;el('bDrive').value=c;el('bTrailer').value=d;el('bFuel').value=fu;el('bT').value=0;el('bF').value=0;render()});
-  el('bSpread').addEventListener('input',()=>{LIM.trailer=el('bSpread').checked?40000:34000;if(el('bSpread').checked)el('bCanT').checked=false});
+  el('bCopy').onclick=()=>{if(!msg){el('bCopied').textContent='Nothing to send yet';return}Promise.resolve().then(()=>navigator.clipboard.writeText(msg)).then(()=>el('bCopied').textContent='Copied').catch(()=>el('bCopied').textContent=msg);setTimeout(()=>el('bCopied').textContent='',3000)};
+  const spread=()=>{const on=el('bSpread').checked;LIM.trailer=on?40000:34000;el('bCanT').checked=!on;el('bT').value=0};
+  document.querySelectorAll('.b-ex button').forEach(b=>b.onclick=()=>{const [a,c,d,fu]=b.dataset.t.split(',');el('bSteer').value=a;el('bDrive').value=c;el('bTrailer').value=d;el('bFuel').value=fu;el('bT').value=0;el('bF').value=0;if(el('bSpread').checked){el('bSpread').checked=false;spread()}fuelTeam=false;render()});
+  el('bSpread').addEventListener('input',spread);if(el('bSpread').checked)spread();
   ['bSteer','bDrive','bTrailer','bFuel','bTank','bT','bF','bCanT','bCanF','bSpread'].forEach(i=>el(i).addEventListener('input',()=>{fuelTeam=false;render()}));
   render();
 })();
@@ -2057,6 +2094,7 @@ route();paintProgress();
   btn.onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const t=dark?'light':'dark';apply(t);store.set('ugl-theme',t)}})();
 
 /* ---------- video chapters ---------- */
+document.addEventListener('play',e=>{$$('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true);
 $$('.chapters').forEach(ch=>{const v=$('#'+(ch.dataset.video||'walk'));if(!v)return;ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{});if(ch.dataset.video)v.scrollIntoView({behavior:'smooth',block:'center'})})});
 
 
@@ -2071,7 +2109,7 @@ const ISSUES=[
  ['Trailer','Brake pad under 1/4 in, air bag flat, or shock leaking'],['Trailer','Air line or glad hand seal damaged'],['Trailer','Lines touching the catwalk'],['Trailer','Light not working (say which)'],['Trailer','Light test not shown in the video'],['Trailer','ABS light stays on / does not come on'],['Trailer','Door handle or lock rod cam not locked'],['Trailer','Door hinge loose or broken'],['Trailer','LED dots out on a rear light (say which)'],['Trailer','Crack in the trailer body'],['Trailer','Roll-up door trailer not pre-loaded'],
  ['Chassis','Rear twist lock not locked (head vertical)'],['Chassis','Zip tie missing on a chassis lock'],['Chassis','Front lock lever not down'],['Chassis','Chassis papers missing']];
 const mi=$('#mIssues');
-mi.innerHTML=[...new Set(ISSUES.map(x=>x[0]))].map(g=>`<fieldset class="ig"><legend>${g}</legend>${ISSUES.map((x,i)=>x[0]!==g?'':`<label><input type="checkbox" id="iss${i}" value="${i}" ${['No side skirts on a 53 ft box trailer, going to / in California','ABS light stays on / does not come on'].includes(x[1])?'checked':''}>${x[1]}${x[2]?' <span class="urg">URGENT</span>':''}</label>`).join('')}</fieldset>`).join('');
+mi.innerHTML=[...new Set(ISSUES.map(x=>x[0]))].map(g=>`<fieldset class="ig"><legend>${g}</legend>${ISSUES.map((x,i)=>x[0]!==g?'':`<label><input type="checkbox" id="iss${i}" value="${i}">${x[1]}${x[2]?' <span class="urg">URGENT</span>':''}</label>`).join('')}</fieldset>`).join('');
 function msg(){
   const picked=$$('input:checked',mi).map(c=>ISSUES[+c.value]).sort((a,b)=>(b[2]||0)-(a[2]||0));
   const sel=picked.map(x=>(x[2]?'- URGENT: ':'- ')+x[1]);
@@ -2080,7 +2118,8 @@ function msg(){
   $('#mOut').textContent=`TRAILER CHECK - ISSUES FOUND\nTrailer/Unit: ${$('#mTrailer').value||'—'}   Plate: ${$('#mPlate').value||'—'}\nDestination: ${$('#mDest').value||'—'}\n\nIssues:\n${sel.length?sel.join('\n'):'- (none ticked)'}${notes?`\n\nNotes: ${notes}`:''}\n\nPlease advise / arrange fix. Thank you.`;
 }
 ['#mTrailer','#mPlate','#mDest','#mNotes'].forEach(s=>$(s).addEventListener('input',msg));mi.addEventListener('change',msg);msg();
-function copyText(t,el,done){navigator.clipboard.writeText(t).then(()=>done('Copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected: press Ctrl+C')})}
+$('#mClear').onclick=()=>{['#mTrailer','#mPlate','#mDest','#mNotes'].forEach(q=>$(q).value='');$$('input',mi).forEach(c=>c.checked=false);msg()};
+function copyText(t,el,done){Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>done('Copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected: press Ctrl+C')})}
 $('#mCopy').onclick=()=>copyText($('#mOut').textContent,$('#mOut'),t=>{$('#mCopied').textContent=t;setTimeout(()=>$('#mCopied').textContent='',2500)});
 const PHR=["turn key to ACC mode and film through your mirrors if ABS light blinks, if it doesn't let us know", 'push the light test button and record plate and brake lights blinking', 'show us top clearance lights pls', 'show us brakes and suspension clearly pls', 'please check brakes, suspension and all tires air pressure and provide clear photos of the tread depth readings for all tires using the gauge.', 'Double check all rims for cracks or damage and hub seals for leaks', 'Check all suspension airbags for damage, leaks, proper inflation, secure mounting, and rubbing, inspect trailer brakes for chips and ensure the brake pad thickness is more than 1/4 inch', 'pls check rubber seals for any cuts, wear, or leaking', 'please make sure the distance between kingpin and center of last axle (tire) does not exceed 41 ft', 'ABS light is on. Remove electrical cable and put it back on pls', '@dispatcher we need inspection paper please', '@dispatcher inform ROC pls'];
 $('#phrases').innerHTML=PHR.map((p,i)=>`<div class="phr"><span id="ph${i}">${p}</span><button class="copy" data-i="${i}">Copy</button></div>`).join('');
@@ -2114,7 +2153,7 @@ const Q=[
  {"t": "Papers", "q": "The trailer in the video has no plate. Registration and inspection are perfect. Gross is 22,000 lb.", "a": ["It can roll: the registration shows the plate", "Ask the driver to film the plate on the registration", "It can't roll, in any situation: inform"], "c": 2, "e": "No plate: it can't roll, ever."},
  {"t": "Papers", "img": "img/stk-schneider.jpg", "q": "A sticker says inspection done 03-26 and \"next AVI due 03/27\". Today is 2/15/2027. No paper.", "a": ["Expired: older than 12 months", "Valid: it can roll, and the paper is still requested from the broker through the dispatcher or an updater", "Valid, nothing else to do", "Inform: a sticker is not enough"], "c": 1, "e": "Before the due date: valid. A valid sticker can roll, but the paper is still requested."},
  {"t": "Papers", "q": "The inspection paper says PASSED and the date is good, but the inspector line is blank and nothing is signed.", "a": ["OK, PASSED is what counts", "Inform: it must be filled in and signed", "Ask for the sticker instead and let it roll"], "c": 1, "e": "The paper must be filled in and signed."},
- {"t": "Papers", "img": "img/insp-avir.jpg", "q": "The only date on this inspection form is printed at the very bottom. What is it most likely?", "a": ["The inspection date", "The form's revision date: not the inspection date", "The next due date"], "c": 1, "e": "A date at the very bottom is often the form or revision date."},
+ {"t": "Papers", "img": "img/insp-hyundai.jpg", "q": "The handwritten inspection date on this form can't be read. The only clear date is 12/20/2012, printed at the very bottom. What is it?", "a": ["The inspection date", "The form's revision date: not the inspection date", "The next due date"], "c": 1, "e": "A date printed at the very bottom is often the form or revision date. Ask for a clear photo of the inspection date."},
  {"t": "Papers", "img": "img/bol-diversitech-4.jpg", "q": "The driver sends page 4 of a consolidated BOL. Nothing in the HM column. Weight under 30,000.", "a": ["OK: no hazmat on the BOL", "Ask for every page: hazmat can be on another page", "Inform hazmat because of the CHEM-TEL footer only"], "c": 1, "e": "Make sure every page was sent. Page 2 of this same BOL had hazmat."},
  {"t": "Papers", "img": "img/bol-central.jpg", "q": "\"NO PLACARDS REQUIRED\" and one 145 lb line of UN2794 batteries out of 43,385 lb. What is the full action?", "a": ["Only the certified scale: the hazmat is too small to matter", "Inform hazmat, and the driver also goes to a certified scale", "Inform hazmat only: hazmat loads skip the scale", "Nothing: no placards means no hazmat"], "c": 1, "e": "Any hazmat, even 1 lb: inform (our insurance does not cover it). And 43,385 lb is over 30,000: certified scale."},
  {"t": "Papers", "img": "img/bol-tforce-manifest.jpg", "q": "A linehaul manifest: 15 shipments, 24,567 lb, \"PLACARDS: NR\", and \"1 SHIPMENT FLAGGED AS HAZARDOUS MATERIALS\".", "a": ["OK: placards not required", "OK: 1 of 15 is too little", "Inform: one hazmat shipment is enough"], "c": 2, "e": "Any hazmat at all: inform."},
@@ -2153,42 +2192,45 @@ const Q=[
 {t:'Trailer',vid:'video/q-brakes.mp4',q:'Watch the driver\'s video of the tires and underneath. What do you do?',a:['All good, nothing to inform','Ask for tread readings only','Inform: brake pads are missing and the brakes are in bad shape'],c:2,e:'Look closely at the brakes behind the wheels: brake pads are missing. Bad brakes: inform right away.'}
 ];
 const TOPICS=['All',...new Set(Q.map(x=>x.t))];
-let topicSel='All',order=[],qi=0,score=0,miss=[];
+let topicSel='All',order=[],qi=0,score=0,miss=[],review=false;
+const saveQuiz=at=>store.set('ugl-quiz',{n:Q.length,topicSel,order,qi:at,score,miss,review});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function startQuiz(){const ids=Q.map((_,i)=>i).filter(i=>topicSel==='All'||Q[i].t===topicSel);order=[...shuffle(ids.filter(i=>Q[i].t==='Basics')),...shuffle(ids.filter(i=>Q[i].t!=='Basics'))];qi=0;score=0;miss=[];quiz()}
+function startQuiz(){const ids=Q.map((_,i)=>i).filter(i=>topicSel==='All'||Q[i].t===topicSel);order=[...shuffle(ids.filter(i=>Q[i].t==='Basics')),...shuffle(ids.filter(i=>Q[i].t!=='Basics'))];qi=0;score=0;miss=[];review=false;store.set('ugl-quiz',null);quiz()}
+function reviewMissed(){order=shuffle([...miss]);qi=0;score=0;miss=[];review=true;store.set('ugl-quiz',null);quiz()}
+function resumeQuiz(){const v=store.get('ugl-quiz',null);if(!v||v.n!==Q.length||!Array.isArray(v.order)||!Array.isArray(v.miss)||!TOPICS.includes(v.topicSel)||!(v.qi>0&&v.qi<v.order.length)||!v.order.every(i=>Q[i]))return startQuiz();({topicSel,order,qi,score,miss,review}=v);quiz()}
 function quiz(){
   const box=$('#quiz'),n=order.length;
-  const chips=`<div class="qtopics" role="group" aria-label="Topic">${TOPICS.map(t=>`<button type="button" class="${t===topicSel?'on':''}" data-t="${t}">${t}${t==='All'?'':` <span>${Q.filter(x=>x.t===t).length}</span>`}</button>`).join('')}</div>`;
-  const bindChips=()=>$$('.qtopics button',box).forEach(b=>b.onclick=()=>{topicSel=b.dataset.t;startQuiz()});
+  const chips=`<div class="qtopics" role="group" aria-label="Topic">${TOPICS.map(t=>`<button type="button" class="${t===topicSel&&!review?'on':''}" data-t="${t}">${t}${t==='All'?'':` <span>${Q.filter(x=>x.t===t).length}</span>`}</button>`).join('')}</div>`;
+  const bindChips=()=>$$('.qtopics button',box).forEach(b=>b.onclick=()=>{if(b.dataset.t===topicSel&&!review&&qi<n)return;topicSel=b.dataset.t;startQuiz()});
   if(qi>=n){const pct=Math.round(score/n*100),pass=pct>=80;
-    if(topicSel==='All'){const best=Math.max(score,store.get('ugl-best',0));store.set('ugl-best',best);if(!done.has('practice')){done.add('practice');store.set('ugl-done',[...done]);paintProgress();toast('✓ Practice test done · it counts in your progress')}}
+    const full=topicSel==='All'&&!review;if(full){store.set('ugl-bestpct',Math.max(pct,store.get('ugl-bestpct',0)));if(pass&&!done.has('practice')){done.add('practice');store.set('ugl-done',[...done]);paintProgress();toast('✓ Practice test passed · it counts in your progress')}}
     const byT=[...new Set(order.map(i=>Q[i].t))].map(t=>{const all=order.filter(i=>Q[i].t===t),bad=miss.filter(i=>Q[i].t===t).length;return `<li><span>${t}</span><b>${all.length-bad} / ${all.length}</b></li>`}).join('');
-    box.innerHTML=`<div class="stack">${chips}<div class="qnum">Your result${topicSel==='All'?'':' · '+topicSel}</div><div class="score">${score} / ${n} <small>${pct}%</small></div>
-      <div class="result ${pass?'good':'warn'}"><strong>${pass?'Great job, you are ready to shadow a real check.':'Almost there. Look at the questions you missed, then try again.'}</strong>You pass at 80%.</div>
+    box.innerHTML=`<div class="stack">${chips}<div class="qnum">Your result${review?' · The ones you missed':topicSel==='All'?'':' · '+topicSel}</div><div class="score">${score} / ${n} <small>${pct}%</small></div>
+      <div class="result ${pass?'good':'warn'}"><strong>${!full?(miss.length?'Good practice. Look at the ones you missed.':'All correct.'):pass?'Great job, you passed.':'Almost there. Look at the questions you missed, then try again.'}</strong>${full?`You pass at 80%. Your best so far: ${store.get('ugl-bestpct',pct)}%.${pass?' Next: real trucks, with QC reviewing every ticket.':''}`:'Only the full test (All) counts as your practice test.'}</div>
       <ul class="qby">${byT}</ul>
       ${miss.length?`<h3>Questions you missed</h3><ol class="qmiss">${miss.map(i=>`<li><b>${Q[i].q}</b><span>Answer: ${Q[i].a[Q[i].c]}</span><em>${Q[i].e}</em></li>`).join('')}</ol>`:''}
-      <div><button class="btn" id="qAgain">Try again</button> <a class="btn ghost" href="#cheatsheet">Open the cheat sheet</a></div></div>`;
-    bindChips();$('#qAgain').onclick=startQuiz;return}
+      <div class="b-actions">${miss.length?'<button class="btn amber" id="qMissed">Practice the ones you missed</button>':''}<button class="btn" id="qAgain">${review?'Start the test':'Try again'}</button> <a class="btn ghost" href="#cheatsheet">Open the cheat sheet</a></div></div>`;
+    bindChips();$('#qAgain').onclick=startQuiz;if(miss.length)$('#qMissed').onclick=reviewMissed;return}
   const it=Q[order[qi]];
-  box.innerHTML=`<div class="stack">${chips}<div class="qnav"><span class="qnum">Question ${qi+1} of ${n} · ${it.t}</span><span class="qnum">Score ${score}</span></div><div class="qbar"><i style="width:${qi/n*100}%"></i></div>
-   <div class="q ${it.img||it.vid?'has-img':''}">${it.vid?`<video src="${it.vid}" controls muted playsinline loop preload="metadata" aria-label="Question video"></video>`:it.img?`<img src="${it.img}" alt="Question picture" title="Click to zoom">`:''}<div class="stack"><h3>${it.q}</h3><div class="answers">${it.a.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('')}</div><div class="explain" hidden></div><div class="qnav"><span></span><button class="btn" id="qNext" hidden>${qi===n-1?'See result':'Next question →'}</button></div></div></div></div>`;
+  box.innerHTML=`<div class="stack">${chips}<div class="qnav"><span class="qnum">${review?'Missed question':'Question'} ${qi+1} of ${n} · ${it.t}</span><span class="qnum">Score ${score}</span></div><div class="qbar"><i style="width:${qi/n*100}%"></i></div>
+   <div class="q ${it.img||it.vid?'has-img':''}">${it.vid?`<video src="${it.vid}" controls muted playsinline loop preload="metadata" aria-label="Question video"></video>`:it.img?`<img src="${it.img}" alt="Question picture" title="Click to zoom">`:''}<div class="stack"><h3>${it.q}</h3><div class="answers">${shuffle(it.a.map((_,i)=>i)).map(i=>`<button type="button" data-i="${i}">${it.a[i]}</button>`).join('')}</div><div class="explain" hidden></div><div class="qnav"><span></span><button class="btn" id="qNext" hidden>${qi===n-1?'See result':'Next question →'}</button></div></div></div></div>`;
   bindChips();
   if(it.img)$('.q img',box).onclick=e=>zoom(e.target.src);
   $$('.answers button',box).forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,ok=i===it.c;if(ok)score++;else miss.push(order[qi]);
+    const i=+b.dataset.i,ok=i===it.c;if(ok)score++;else miss.push(order[qi]);saveQuiz(qi+1);
     $$('.answers button',box).forEach(x=>{x.disabled=true;if(+x.dataset.i===it.c)x.classList.add('right')});if(!ok)b.classList.add('wrong');
     const ex=$('.explain',box);ex.hidden=false;ex.innerHTML=`<b>${ok?'Correct.':'Not quite.'}</b> ${it.e}`;$('#qNext').hidden=false;$('#qNext').focus();
   });
   $('#qNext').onclick=()=>{qi++;quiz()};
 }
-startQuiz();
+resumeQuiz();
 {const rb=document.getElementById('resetProgress'),note=document.getElementById('resetNote');let armed=false,tm;
   if(rb)rb.onclick=()=>{
-    if(!armed){armed=true;rb.textContent='Yes, reset everything';rb.classList.remove('ghost');note.textContent='Click again to confirm. This clears your finished lessons, and practice score.';
-      clearTimeout(tm);tm=setTimeout(()=>{armed=false;rb.textContent='Reset my progress';rb.classList.add('ghost');note.textContent='Clears your finished lessons, and practice score on this computer.'},6000);return}
+    if(!armed){armed=true;rb.textContent='Yes, reset everything';rb.classList.remove('ghost');note.textContent='Click again to confirm. This clears your finished lessons and practice test.';
+      clearTimeout(tm);tm=setTimeout(()=>{armed=false;rb.textContent='Reset my progress';rb.classList.add('ghost');note.textContent='Clears your finished lessons and practice test on this computer.'},6000);return}
     clearTimeout(tm);armed=false;
-    ['ugl-done','ugl-last','ugl-best'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-    done.clear();paintProgress();
+    ['ugl-done','ugl-last','ugl-best','ugl-bestpct','ugl-quiz'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    done.clear();paintProgress();topicSel='All';startQuiz();
     try{window.dispatchEvent(new Event('ugl-reset'))}catch(e){}
     rb.textContent='Reset my progress';rb.classList.add('ghost');note.textContent='Done: your progress is reset.';
     window.scrollTo({top:0,behavior:'smooth'});
@@ -2214,7 +2256,7 @@ startQuiz();
     A.addEventListener('input',run);B.addEventListener('input',run);run();}
   /* inspection date */
   const D=$('#inspDate');
-  if(D){const t=new Date();t.setHours(0,0,0,0);const d0=new Date(t);d0.setMonth(d0.getMonth()-10);D.value=d0.toISOString().slice(0,10);
+  if(D){const t=new Date();t.setHours(0,0,0,0);const d0=new Date(t);d0.setMonth(d0.getMonth()-10);D.value=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;
     const run=()=>{const o=$('#inspOut');if(!D.value){o.className='result';o.innerHTML='Pick the inspection date.';return}
       const d=new Date(D.value+'T00:00:00'),exp=new Date(d);exp.setFullYear(exp.getFullYear()+1);
       const days=Math.round((exp-t)/864e5),f=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
@@ -2223,6 +2265,25 @@ startQuiz();
       if(days<0){o.className='result bad';o.innerHTML=`<strong>Expired on ${f(exp)} → inform</strong>That is ${-days} day${-days>1?'s':''} ago.`;return}
       o.className='result '+(days<=30?'warn':'good');o.innerHTML=`<strong>✓ Valid until ${f(exp)}</strong>${days} day${days!==1?'s':''} left.${days<=30?' It expires soon: mention it when you inform.':''}`};
     D.addEventListener('input',run);$('#inspPass').addEventListener('change',run);run();}
+}
+{/* KPRA checker: the same limits as the State limits cards above it */
+  const K={CA:480,MI:486,AL:492,DC:492,FL:492,MD:492,NC:492,NH:492,NJ:492,PA:492,RI:492,SC:492,TN:492,VA:492,VT:492,IL:510,CT:516,IN:516,ME:516,MN:516,NY:516,WI:516};
+  const N={AL:'Alabama',CA:'California',CT:'Connecticut',DC:'Washington DC',FL:'Florida',IL:'Illinois',IN:'Indiana',MD:'Maryland',ME:'Maine',MI:'Michigan',MN:'Minnesota',NC:'North Carolina',NH:'New Hampshire',NJ:'New Jersey',NY:'New York',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',TN:'Tennessee',VA:'Virginia',VT:'Vermont',WI:'Wisconsin'};
+  const S=$('#kState'),F=$('#kFt'),I=$('#kIn'),o=$('#kOut'),ft=x=>{x=Math.round(x*100)/100;const i=Math.round(x%12*100)/100;return `${Math.floor(x/12)} ft${i?` ${i} in`:''}`};
+  S.innerHTML=Object.keys(N).sort((a,b)=>N[a]<N[b]?-1:1).map(k=>`<option value="${k}">${N[k]} (${k})</option>`).join('')+'<option value="">Any other state</option>';S.value='NJ';
+  const run=()=>{const k=S.value,L=K[k],v=(+F.value||0)*12+(+I.value||0),set=(c,h,b)=>{o.className='result '+c;o.innerHTML=`<strong>${h}</strong>${b}`};
+    $('#kAsk').hidden=!k;
+    if(!k)return set('good','Not on our list','Nothing to do for KPRA.');
+    $('#kMsg').textContent=`Brother, your load goes to ${N[k]}. Please make sure the distance between the kingpin and the center of the last axle does not exceed ${ft(L)}${k==='MI'?' and is not under 37 ft 6 in':''}, and send us a photo of the tape.`;
+    const ca=k==='CA'?' Also check the side skirts on a 53 ft box trailer.':'';
+    if(F.value===''||+F.value<0||+I.value<0||+I.value>=12)return set('','Check the numbers','Type the feet, and the inches from 0 to 11.');
+    if(v<300||v>600)return set('warn','That does not look right',`${ft(v)} is not a normal KPRA for a 53 ft trailer. Ask for a clear photo of the tape.`);
+    if(k==='IL'&&v>L&&v<=546)return set('warn',`${ft(v)} is over ${ft(L)} → inform`,'Dispatch has to check the route: 45 ft 6 in is allowed only on Class I and II roads.');
+    if(v>L)return set('bad',`Over by ${ft(v-(k==='IL'?546:L)).replace(/^0 ft /,'')} → inform`,`${k==='IL'?'Over 45 ft 6 in: over on every road in Illinois.':`${N[k]} allows ${ft(L)}.`} The driver can usually slide the tandems forward and measure again.${ca}`);
+    if(k==='MI'&&v<450)return set('bad','Under the Michigan minimum → inform','Michigan also has a minimum: 37 ft 6 in.');
+    set('good','✓ Within the limit',`${ft(v)} measured, ${N[k]} allows ${ft(L)}.${ca} If the tandems slide back later, measure again.`)};
+  [S,F,I].forEach(x=>x.addEventListener('input',run));run();
+  $('#kCopy').onclick=()=>copyText($('#kMsg').textContent,$('#kMsg'),t=>{$('#kCopied').textContent=t;setTimeout(()=>$('#kCopied').textContent='',2500)});
 }
 {/* Check a truck */
   const L=[['Papers',[['reg','Registration: plate, VIN, expiry','the registration','Registration problem (say what)'],['insp','Annual inspection: date, PASSED','the annual inspection paper or sticker','Annual inspection problem (say what)'],['bol','BOL: weight, hazmat, destination, date','the BOL','BOL problem (say what)'],['plate','Plate on the trailer','the plate','No plate: it can\'t roll']]],
@@ -2242,11 +2303,12 @@ startQuiz();
       const miss=all.filter(x=>st[x[0]]==='miss'),bad=all.filter(x=>st[x[0]]==='bad'),done=all.filter(x=>st[x[0]]).length,urg=bad.some(x=>/URGENT|can't roll/.test(x[3]));
       $('#liveCount').innerHTML=`<b>${done} / ${all.length}</b> checked · <span class="c-ok">${all.filter(x=>st[x[0]]==='ok').length} OK</span> · <span class="c-bad">${bad.length} issue${bad.length!==1?'s':''}</span> · <span class="c-miss">${miss.length} not shown</span>${urg?' · <b class="c-bad">URGENT: does not roll</b>':''}`;
       const lst=miss.map(x=>x[2]),joined=lst.length>1?lst.slice(0,-1).join('; ')+' and '+lst[lst.length-1]:lst[0];$('#liveAsk').textContent=miss.length?`please show us ${joined} pls`:'Nothing to ask yet.';
-      $('#liveInform').textContent=bad.length?`TRAILER CHECK - ISSUES FOUND\n\n${bad.map(x=>'- '+x[3]).join('\n')}\n\nPlease advise / arrange fix. Thank you.`:(done===all.length?'No issues. Create the ticket on the Trailer Check website. (Never write gtg.)':'No issues marked yet.')};
+      $('#liveInform').textContent=bad.length?`TRAILER CHECK - ISSUES FOUND\n${st._unit?`Trailer/Unit: ${st._unit}\n`:''}\n${bad.map(x=>'- '+x[3]).join('\n')}\n\nPlease advise / arrange fix. Thank you.`:(done===all.length?'No issues. Create the ticket on the Trailer Check website. (Never write gtg.)':'No issues marked yet.')};
     box.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;st[b.dataset.k]=st[b.dataset.k]===b.dataset.v?undefined:b.dataset.v;save();draw()});
     const cp=(src,note)=>copyText($(src).textContent,$(src),t=>{$(note).textContent=t;setTimeout(()=>$(note).textContent='',2200)});
     $('#liveAskCopy').onclick=()=>cp('#liveAsk','#liveAskNote');$('#liveInfCopy').onclick=()=>cp('#liveInform','#liveInfNote');
-    $('#liveReset').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);save();draw()};
+    $('#liveReset').onclick=()=>{Object.keys(st).forEach(k=>delete st[k]);$('#liveUnit').value='';save();draw()};
+    $('#liveUnit').value=st._unit||'';$('#liveUnit').addEventListener('input',e=>{st._unit=e.target.value.trim();save();draw()});
     draw();}
 }
 /* ---------- UX: toast, next labels, on-this-page, reading bar, back to top, search ---------- */
@@ -2290,12 +2352,12 @@ function search(){const raw=pin.value.trim(),q=nrm(raw),words=q.split(/\s+/).fil
   if(!words.length){hits=LESSONS.concat('cheatsheet').map(v=>IDX.find(x=>x.v===v&&x.kind==='Lesson')).filter(Boolean)}
   else hits=IDX.map(x=>{const hay=nrm(x.t+' '+(x.d||'')),ht=nrm(x.t);if(!words.every(w=>hay.includes(w)))return null;
     let sc=words.reduce((a,w)=>a+(ht.includes(w)?3:1),0)+(x.kind==='Lesson'?4:x.kind==='Section'?2:x.kind==='Card'?1.5:0);return [sc,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1]);
-  sel=0;pl.innerHTML=hits.length?hits.map((x,i)=>`<li role="option" id="ph${i}" aria-selected="${i===0}" data-i="${i}"><span class="pk">${esc(x.kind)} · ${esc(x.vn)}</span><b>${mark(x.t.length>130?x.t.slice(0,130)+'…':x.t,raw)}</b>${x.d?`<small>${mark(x.d,raw)}</small>`:''}</li>`).join(''):`<li class="none">Nothing found for “${esc(raw)}”. Try a shorter word.</li>`;
-  pin.setAttribute('aria-activedescendant',hits.length?'ph0':'')}
-function selMove(d){if(!hits.length)return;sel=(sel+d+hits.length)%hits.length;$$('li',pl).forEach((li,i)=>li.setAttribute('aria-selected',i===sel));const li=$('#ph'+sel);li.scrollIntoView({block:'nearest'});pin.setAttribute('aria-activedescendant','ph'+sel)}
-function openPal(){lastFocus=document.activeElement;pal.hidden=false;document.body.classList.add('pal-open');pin.value='';search();setTimeout(()=>pin.focus(),20)}
+  sel=0;pl.innerHTML=hits.length?hits.map((x,i)=>`<li role="option" id="po${i}" aria-selected="${i===0}" data-i="${i}"><span class="pk">${esc(x.kind)} · ${esc(x.vn)}</span><b>${mark(x.t.length>130?x.t.slice(0,130)+'…':x.t,raw)}</b>${x.d?`<small>${mark(x.d,raw)}</small>`:''}</li>`).join(''):`<li class="none">Nothing found for “${esc(raw)}”. Try a shorter word.</li>`;
+  pin.setAttribute('aria-activedescendant',hits.length?'po0':'')}
+function selMove(d){if(!hits.length)return;sel=(sel+d+hits.length)%hits.length;$$('li',pl).forEach((li,i)=>li.setAttribute('aria-selected',i===sel));const li=$('#po'+sel);li.scrollIntoView({block:'nearest'});pin.setAttribute('aria-activedescendant','po'+sel)}
+function openPal(){lastFocus=document.activeElement;pal.hidden=false;document.body.classList.add('pal-open');pin.value='';search();pin.focus()}
 function closePal(){pal.hidden=true;document.body.classList.remove('pal-open');if(lastFocus)lastFocus.focus()}
-function go(x){closePal();if(!x)return;const open=()=>{let el=x.el;const det=el.closest('details');if(det)det.open=true;if(el.hidden||el.closest('[hidden]:not(section)')){const f=$('#sheetFind');if(f){f.value='';f.dispatchEvent(new Event('input'))}}setTimeout(()=>jump(el),60)};
+function go(x){closePal();if(!x)return;if(x.v!=='cheatsheet'&&sheetOpen()&&innerWidth<1240)closeSheet();const open=()=>{let el=x.el;const det=el.closest('details');if(det)det.open=true;if(el.hidden||el.closest('[hidden]:not(section)')){const f=$('#sheetFind');if(f){f.value='';f.dispatchEvent(new Event('input'))}}setTimeout(()=>jump(el),60)};
   if(location.hash!=='#'+x.v){location.hash=x.v;setTimeout(open,80)}else open()}
 $('#findBtn').onclick=openPal;
 pal.addEventListener('mousedown',e=>{if(e.target===pal)closePal()});
