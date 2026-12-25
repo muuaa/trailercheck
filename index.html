@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="brand/ugl-trailer-check.png"></head><body><title>UGL Trailer Check Training</title>
-<meta name="claude:search" content="Training course for checking semi-trailers before they roll. New staff work through 11 lessons on registration, annual inspection, bill of lading, scale tickets, KPRA limits, walkaround videos and chassis, using real papers and videos. It has a VIN compare tool, a KPRA checker, a scale balancer, a message builder, a searchable cheat sheet and a practice test.">
+<meta name="claude:search" content="Training course for checking semi-trailers before they roll. New staff work through 11 lessons on registration, annual inspection, bill of lading, scale tickets, KPRA limits, walkaround videos and chassis, using real papers and videos. It has a VIN compare tool, a KPRA checker, a scale balancer, a message builder, a searchable cheat sheet a practice test and a final test.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,6 +300,7 @@ pre.msg{white-space:pre-wrap;font-family:var(--mono);font-size:.88rem;background
 .answers{display:flex;flex-direction:column;gap:8px}
 .answers button{text-align:left;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
 .answers button:hover:not(:disabled){border-color:var(--brand)}
+.answers button.pick{border-color:var(--info);background:var(--info-soft)}
 .answers button.right{border-color:var(--ok);background:var(--ok-soft)}
 .answers button.wrong{border-color:var(--red);background:var(--red-soft)}
 .answers button:disabled{cursor:default}
@@ -512,6 +513,7 @@ section.view{gap:24px}
 .tbl-wrap{border-radius:14px;box-shadow:var(--shadow)}
 .btn{border-radius:10px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none}
 .btn.ghost{background:var(--surface)}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.big{padding:14px 22px;font-size:1rem;background:var(--brand-fill);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
 .btn.big:hover{filter:brightness(1.06)}
 .lesson-foot{border-top:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-top:18px}
@@ -661,7 +663,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#start"><img src="brand/ugl-trailer-check.png" alt="UGL Trailer Check" width="84" height="48"><div>Trailer Check Training<small>UGL Dispatch Services</small></div></a>
-    <nav class="topnav" aria-label="Sections"><a href="#start" data-sec="start firstweek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#registration" data-sec="registration inspection bol scale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Paperwork</span></a><a href="#kpra" data-sec="kpra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg><span>Route rules</span></a><a href="#video" data-sec="video chassis trailers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Trailer video</span></a><a href="#practice" data-sec="groups inform website practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>Practice</span></a></nav>
+    <nav class="topnav" aria-label="Sections"><a href="#start" data-sec="start firstweek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#registration" data-sec="registration inspection bol scale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Paperwork</span></a><a href="#kpra" data-sec="kpra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg><span>Route rules</span></a><a href="#video" data-sec="video chassis trailers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Trailer video</span></a><a href="#practice" data-sec="groups inform website practice final"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span>Practice</span></a></nav>
     <div class="top-actions">
       <button class="icon-btn search-btn" id="findBtn" type="button" aria-label="Search the whole course" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg></button>
@@ -704,6 +706,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <a href="#inform" data-l="inform"><span class="n">9</span><span class="t">Inform &amp; call driver</span></a>
     <a href="#website" data-l="website"><span class="n">10</span><span class="t">Website &amp; ticket</span></a>
     <a href="#practice" data-l="practice"><span class="n">11</span><span class="t">Practice test</span></a>
+    <a href="#final" data-l="final"><span class="n">◆</span><span class="t">Final test</span></a>
     <div class="grp">Keep open</div>
     <a href="#cheatsheet" data-l="cheatsheet"><span class="n">★</span><span class="t">Cheat sheet</span></a>
   </nav>
@@ -1071,7 +1074,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <div class="rule amber"><b class="tag">Tip</b><div>Most trailers have <b>sliding tandems</b>. If it's over the limit, the driver can usually slide the tandems forward and measure again.</div></div>
 
     <h2>State limits</h2>
-    <div class="limits"><div class="limit"><span class="lv">40 ft</span><div class="chips"><span class=chip>CA</span></div><p>Also check side skirts (53 ft box trailers).</p></div><div class="limit"><span class="lv">40 ft 6 in</span><div class="chips"><span class=chip>MI</span></div><p>Also a minimum: 37 ft 6 in.</p></div><div class="limit"><span class="lv">41 ft</span><div class="chips"><span class=chip>AL</span><span class=chip>DC</span><span class=chip>FL</span><span class=chip>MD</span><span class=chip>NC</span><span class=chip>NH</span><span class=chip>NJ</span><span class=chip>PA</span><span class=chip>RI</span><span class=chip>SC</span><span class=chip>TN</span><span class=chip>VA</span><span class=chip>VT</span></div></div><div class="limit"><span class="lv">42 ft 6 in</span><div class="chips"><span class=chip>IL</span></div><p>Class III roads. 45 ft 6 in on Class I/II. <a href="#kpra-illinois-road-classes" data-jump="kpra-illinois-road-classes">What is a class? ↓</a></p></div><div class="limit"><span class="lv">43 ft</span><div class="chips"><span class=chip>CT</span><span class=chip>IN</span><span class=chip>ME</span><span class=chip>MN</span><span class=chip>NY</span><span class=chip>WI</span></div></div></div>
+    <div class="limits"><div class="limit"><span class="lv">40 ft</span><div class="chips"><span class=chip>CA</span></div><p>Also check side skirts (53 ft box trailers).</p></div><div class="limit"><span class="lv">41 ft</span><div class="chips"><span class=chip>AL</span><span class=chip>DC</span><span class=chip>FL</span><span class=chip>MD</span><span class=chip>NC</span><span class=chip>NH</span><span class=chip>NJ</span><span class=chip>PA</span><span class=chip>RI</span><span class=chip>SC</span><span class=chip>TN</span><span class=chip>VA</span><span class=chip>VT</span></div></div><div class="limit"><span class="lv">42 ft 6 in</span><div class="chips"><span class=chip>IL</span></div><p>Class III roads. 45 ft 6 in on Class I/II. <a href="#kpra-illinois-road-classes" data-jump="kpra-illinois-road-classes">What is a class? ↓</a></p></div><div class="limit"><span class="lv">43 ft</span><div class="chips"><span class=chip>CT</span><span class=chip>IN</span><span class=chip>MN</span><span class=chip>NY</span><span class=chip>WI</span></div></div><div class="limit"><span class="lv">45 ft 6 in</span><div class="chips"><span class=chip>ME</span></div></div></div>
     <div class="card stack" id="kpra-illinois-road-classes">
       <h3>Illinois: what Class I, II and III mean</h3>
       <p>Illinois sorts its roads into classes. The KPRA limit depends on which class of road the truck drives on.</p>
@@ -1472,6 +1475,14 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
     <div class="card" id="quiz"></div>
   </section>
 
+  <!-- ============ FINAL TEST ============ -->
+  <section class="view" id="v-final" hidden>
+    <header class="lhead"><span class="lico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5M9.8 9l1.6 1.6 2.9-3"/></svg></span><div class="lhead-body"><div class="lesson-meta"><span class="pill">Final test</span><span>Act and practice</span></div>
+    <h1>Final test</h1>
+    <p class="lede">25 new questions, like real trucks: read the papers and decide. You see your result only at the end. You pass at 80% (20 of 25). Pass the practice test first.</p></div></header>
+    <div class="card" id="finalBox"></div>
+  </section>
+
 
   <!-- ============ TRAILER TYPES ============ -->
   <section class="view" id="v-trailers" hidden>
@@ -1598,7 +1609,7 @@ ol.steps4 span{font-size:.9rem;color:var(--muted);line-height:1.45}
       <div class="card"><h3>Registration</h3><ul class="dots"><li>Plate · VIN · Expiry</li><li>"NO EXPIRY" / "PERMANENT" = valid</li><li>Expired → inform · empty expiry box = valid · application receipt = accepted</li><li>Temporary permit: valid until its date, <b>inform</b> about the expiration</li><li><b>No plate = can't roll</b>, in any situation</li><li>VIN: 17 characters, no I, O or Q</li></ul></div>
       <div class="card"><h3>Annual inspection</h3><ul class="dots"><li>Within the last 12 months</li><li>Says PASSED, or every section is checked OK</li><li>Filled in and signed</li><li><b>VIN must match</b> the registration</li><li><b>Sticker = OK to roll</b>, but request the paper from the broker</li></ul></div>
       <div class="card"><h3>Bill of lading</h3><ul class="dots"><li>Total weight · Hazmat · Destination · Date</li><li><b>Hazmat → inform immediately</b></li><li>Over 30,000 lb → certified scale (CAT or QT)</li><li>Date should be today</li><li>Empty trailer → no BOL needed</li></ul></div>
-      <div class="card"><h3>KPRA limits</h3><ul class="dots"><li><b>40'</b> CA</li><li><b>40'6"</b> MI (min 37'6")</li><li><b>41'</b> AL DC FL MD NC NH NJ PA RI SC TN VA VT</li><li><b>42'6"</b> IL Class III: smaller roads (45'6" on Class I/II: Interstates, tollways, approved state highways)</li><li><b>43'</b> CT IN ME MN NY WI</li></ul></div>
+      <div class="card"><h3>KPRA limits</h3><ul class="dots"><li><b>40'</b> CA</li><li><b>41'</b> AL DC FL MD NC NH NJ PA RI SC TN VA VT</li><li><b>42'6"</b> IL Class III: smaller roads (45'6" on Class I/II: Interstates, tollways, approved state highways)</li><li><b>43'</b> CT IN MN NY WI</li><li><b>45'6"</b> ME</li></ul></div>
       <div class="card"><h3>California</h3><ul class="dots"><li>KPRA max 40 ft</li><li>Going to or in CA with <b>no side skirts</b> → inform</li></ul></div>
       <div class="card"><h3>Trailer</h3><ul class="dots"><li>Side DOT tape: <b>at least 50%</b> of the side, spread along it · rear tape · underride guard tape: <b>no damage at all</b></li><li>No placards (front, sides, rear)</li><li>Mudflaps L &amp; R</li><li>Body: no cracks anywhere</li><li>Side skirts: on both sides or none, secure and straight</li><li>Mudflaps on the tandem, not fixed to the trailer</li><li>Landing gear up, crank handle in its holder</li><li>Air lines and glad hand seals: no cuts, no cracks</li></ul></div>
       <div class="card"><h3>Tires</h3><ul class="dots"><li>Tread: <b>3/32 in → inform, change soon</b> · <b>2/32 in or less → change before it rolls</b> (legal minimum)</li><li>Driver shows the gauge reading clearly on camera</li><li>Gauge: pin fully in, base flat, pin <b>straight down</b> in a main groove (never at an angle). Green good, yellow low, red replace</li><li>No gauge: driver buys one; penny check before he rolls</li><li>Pressure <b>100–105 PSI</b> (105 max): under 100 or over 105 → inform</li><li>Rims: no cracks or bends, every lug nut tight, no oil from the hub seal</li></ul></div>
@@ -1767,10 +1778,10 @@ const DOCS={
     {k:'Seal',v:'0089057296',b:[24,76,40,12],t:'good'},
     {k:'Date',v:'07/28/2026',b:[60,51,40,8],t:'good'}]},
  'bol-trip':{tab:'Trip sheet (phone)',img:'img/bol-trip.jpg',tone:'good',
-   verdict:'<b>OK.</b> A linehaul trip sheet, sent as a phone screenshot. Accepted as the BOL. Parcels, 18,470 lb (under 30,000). Going to Belleville, <b>MI</b>: KPRA 40 ft 6 in.',
+   verdict:'<b>OK.</b> A linehaul trip sheet, sent as a phone screenshot. Accepted as the BOL. Parcels, 18,470 lb (under 30,000). Going to Belleville, <b>MI</b>: not on our KPRA list.',
    fields:[
     {k:'Package weight',v:'18,470.86 lb',b:[3,39.5,96,2.5],t:'good'},
-    {k:'Destination',v:'Belleville, MI',b:[3,14.5,96,2.5],t:'warn',n:'MI: KPRA 40 ft 6 in max, 37 ft 6 in min.'},
+    {k:'Destination',v:'Belleville, MI',b:[3,14.5,96,2.5],t:'good',n:'MI: not on our KPRA list.'},
     {k:'Product',v:'Parcels',b:[3,41.5,96,2.5],t:'good'}]},
  'bol-amazon':{tab:'Amazon BOL',img:'img/bol-amazon.jpg',tone:'good',
    verdict:'<b>OK.</b> No hazmat, 14,046 lb (under 30,000, so no scale), Georgia has no KPRA rule on our list, and it is dated the day it was sent.',
@@ -1990,7 +2001,8 @@ function zoom(src,alt){
 
 /* ---------- routing + progress ---------- */
 const LESSONS=['registration','inspection','bol','scale','kpra','video','chassis','groups','inform','website','practice'];
-const ALL=['start','firstweek',...LESSONS,'trailers','cheatsheet'];
+const ALL=['start','firstweek',...LESSONS,'final','trailers','cheatsheet'];
+const TESTS=['practice','final'];
 let done=new Set(store.get('ugl-done',[]).filter(l=>LESSONS.includes(l)));
 function paintProgress(){
   $$('.rail a').forEach(a=>a.classList.toggle('done',done.has(a.dataset.l)));
@@ -2010,11 +2022,11 @@ function openSheet(){if(document.body.classList.contains('no-sheet'))return;cons
 function closeSheet(){document.body.classList.remove('sheet-open');$('#v-cheatsheet').setAttribute('aria-hidden','true');$$('.rail a[data-l="cheatsheet"],.icon-btn[href="#cheatsheet"]').forEach(a=>a.classList.remove('on'))}
 function route(){
   let h=location.hash.replace('#','');
-  if(h==='cheatsheet'){const prev=store.get('ugl-last','start'),back=prev&&!['cheatsheet','practice'].includes(prev)&&ALL.includes(prev)?prev:'start';history.replaceState(null,'','#'+back);document.body.classList.remove('no-sheet');openSheet();if(!$('#v-'+back).hidden)return;h=back}
+  if(h==='cheatsheet'){const prev=store.get('ugl-last','start'),back=prev&&!['cheatsheet',...TESTS].includes(prev)&&ALL.includes(prev)?prev:'start';history.replaceState(null,'','#'+back);document.body.classList.remove('no-sheet');openSheet();if(!$('#v-'+back).hidden)return;h=back}
   else if(sheetOpen()&&innerWidth<1240)closeSheet();
   if(!ALL.includes(h)||h==='cheatsheet')h='start';
   ALL.forEach(v=>{if(v!=='cheatsheet')$('#v-'+v).hidden=v!==h});
-  document.body.classList.toggle('no-sheet',h==='practice');if(h==='practice')closeSheet();
+  document.body.classList.toggle('no-sheet',TESTS.includes(h));if(TESTS.includes(h))closeSheet();
   $$('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.l===h||(a.dataset.l==='cheatsheet'&&sheetOpen())));
   $$('.topnav a').forEach(a=>a.classList.toggle('on',a.dataset.sec.split(' ').includes(h)));
   $$('.rail a').forEach(a=>{if(a.dataset.l===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2166,7 +2178,7 @@ const Q=[
  {"t": "Scale & KPRA", "img": "img/steer-axle-map.jpg", "q": "Steer 12,700, fifth wheel can't slide. Door sticker: front axle 13,220. The route goes through California.", "a": ["OK: under the sticker rating, send the photo and inform", "Inform: California allows 12,500, and the lower number counts", "Slide the tandems forward to fix the steer"], "c": 1, "e": "Steer must be under the sticker AND the state limit. California: 12,500."},
  {"t": "Scale & KPRA", "q": "Steer 11,500 · drive 34,600 · trailer 34,500 · gross 80,600.", "a": ["Tandems forward", "Fifth wheel back, then tandems", "Can't fix by sliding: inform, back to the shipper to restack"], "c": 2, "e": "Gross over 80,000 can't be fixed by sliding."},
  {"t": "Scale & KPRA", "q": "Trailer is 400 lb over, so the driver slid the tandems back 2 holes. Going to New Jersey. What else must you check?", "a": ["Nothing, it's legal now", "The KPRA again: sliding back makes it longer, and NJ allows 41 ft", "The steer weight"], "c": 1, "e": "Tandems back = longer KPRA. Measure again."},
- {"t": "Scale & KPRA", "q": "Load to Detroit, Michigan. KPRA measures 37 ft 2 in.", "a": ["OK: under 40 ft 6 in", "Inform: under Michigan's 37 ft 6 in minimum", "OK: Michigan has no KPRA rule"], "c": 1, "e": "Michigan has a max (40 ft 6 in) and a minimum (37 ft 6 in)."},
+ {"t": "Scale & KPRA", "q": "Load to Detroit, Michigan. KPRA measures 42 ft.", "a": ["Inform: over the 41 ft limit", "Inform: Michigan needs a certified scale first", "OK: Michigan is not on our KPRA list"], "c": 2, "e": "Michigan ended its KPRA rule in 2018. No KPRA photo is needed for it."},
  {"t": "Scale & KPRA", "q": "Load to Chicago, Illinois. KPRA 44 ft 0 in.", "a": ["OK: under 45 ft 6 in", "Inform: over 42 ft 6 in, so dispatch must check the route (Class I/II roads allow 45 ft 6 in)", "Inform: over every Illinois limit"], "c": 1, "e": "Between 42'6\" and 45'6\": inform so dispatch can check the route."},
  {"t": "Scale & KPRA", "q": "A 53 ft dry van going to Los Angeles: KPRA 39 ft 10 in, no side skirts, weight 18,000 lb.", "a": ["OK: KPRA is under 40 ft", "Inform: no side skirts on a 53 ft box trailer going to California", "Send it to a certified scale"], "c": 1, "e": "KPRA is fine, but a 53 ft box trailer to California needs side skirts."},
  {"t": "Trailer", "q": "Tread readings: 4/32, 5/32, 3/32, 6/32. Pressure 101–104 PSI.", "a": ["All good", "Inform: one tire at 3/32 needs changing soon", "It can't roll: change the 3/32 tire before it rolls"], "c": 1, "e": "3/32: inform, change soon. 2/32 or less: change before it rolls."},
@@ -2209,7 +2221,7 @@ function quiz(){
       <div class="result ${pass?'good':'warn'}"><strong>${!full?(miss.length?'Good practice. Look at the ones you missed.':'All correct.'):pass?'Great job, you passed.':'Almost there. Look at the questions you missed, then try again.'}</strong>${full?`You pass at 80%. Your best so far: ${store.get('ugl-bestpct',pct)}%.${pass?' Next: real trucks, with QC reviewing every ticket.':''}`:'Only the full test (All) counts as your practice test.'}</div>
       <ul class="qby">${byT}</ul>
       ${miss.length?`<h3>Questions you missed</h3><ol class="qmiss">${miss.map(i=>`<li><b>${Q[i].q}</b><span>Answer: ${Q[i].a[Q[i].c]}</span><em>${Q[i].e}</em></li>`).join('')}</ol>`:''}
-      <div class="b-actions">${miss.length?'<button class="btn amber" id="qMissed">Practice the ones you missed</button>':''}<button class="btn" id="qAgain">${review?'Start the test':'Try again'}</button> <a class="btn ghost" href="#cheatsheet">Open the cheat sheet</a></div></div>`;
+      <div class="b-actions">${miss.length?'<button class="btn amber" id="qMissed">Practice the ones you missed</button>':''}<button class="btn" id="qAgain">${review?'Start the test':'Try again'}</button> ${full&&pass?'<a class="btn amber" href="#final">Go to the final test →</a>':''}<a class="btn ghost" href="#cheatsheet">Open the cheat sheet</a></div></div>`;
     bindChips();$('#qAgain').onclick=startQuiz;if(miss.length)$('#qMissed').onclick=reviewMissed;return}
   const it=Q[order[qi]];
   box.innerHTML=`<div class="stack">${chips}<div class="qnav"><span class="qnum">${review?'Missed question':'Question'} ${qi+1} of ${n} · ${it.t}</span><span class="qnum">Score ${score}</span></div><div class="qbar"><i style="width:${qi/n*100}%"></i></div>
@@ -2224,13 +2236,71 @@ function quiz(){
   $('#qNext').onclick=()=>{qi++;quiz()};
 }
 resumeQuiz();
+
+/* ---------- final test: no answers until the end. The first answer in each list is the right one; the page shuffles them ---------- */
+const FQ=[
+ {l:'registration',img:['img/reg-tennessee.jpg','img/insp-loves.jpg'],q:'Today is Dec 10, 2026. The driver sent these two papers for one trailer. What do you do?',a:['Inform: the VINs are different, so the inspection is for another trailer','OK: the registration is permanent and the inspection passed','OK: both plates are from Tennessee','Ask the driver for the sticker only']},
+ {l:'registration',img:['img/reg-maine.jpg'],q:'Today is Mar 15, 2027. Is this registration valid?',a:['Yes: it expires 02/29/2036','No: the start year is 2026, so it ended after one year','No: the date on the left is 07/30/2026','Only with a temporary permit']},
+ {l:'registration',img:['img/reg-illinois.jpg'],q:'The driver sends this as the registration. What do you do?',a:['Accept it, and check the plate and the VIN','Inform: a receipt is not a registration','Ask for a new photo: the expiry date is missing','Accept it without checking the VIN']},
+ {l:'inspection',img:['img/insp-wabash.jpg'],q:'Today is June 20, 2027. The certification at the bottom is dated 05/08/2026. What do you do?',a:['Inform: it is more than 12 months old','OK: every item is marked OK and it is signed','Inform: there is no PASSED box','OK until the end of 2027']},
+ {l:'inspection',img:['img/insp-amazon.jpg'],q:'Pass is ticked and the date is good. What is still missing?',a:['The Trailer VIN is empty: ask for a photo of the VIN plate','Nothing: Pass is ticked','The BOL number','The registration expiry date']},
+ {l:'inspection',img:['img/stk-cox-greatdane.jpg'],q:'Today is Apr 10, 2027. The two stickers are punched 9/18/2026 and 3/5/2026. There is no inspection paper. What do you do?',a:['The newest one counts: it can roll, and ask dispatch or an updater to request the paper','Inform: one of the stickers is expired','It can roll and nothing else is needed','It can\'t roll without the paper']},
+ {l:'bol',img:['img/bol-fedex-dispatch.jpg','img/bol-fedex-tally.jpg'],q:'Both papers are for the same trailer. The driver\'s tape shows a KPRA of 41 ft 3 in. What do you inform about?',a:['Hazmat, and the KPRA is 3 in over the New Jersey limit','Only the hazmat','Only the KPRA','Nothing: it is under 30,000 lb']},
+ {l:'bol',img:['img/bol-battery.jpg'],q:'What is the full action for this BOL?',a:['Inform about the hazmat, and it also needs a certified scale','Only a certified scale: the H.M. column is empty','Only inform about the hazmat','Inform about the hazmat and check the KPRA for Colorado']},
+ {l:'bol',img:['img/bol-amazon.jpg'],q:'Today is Nov 18, 2026. What is wrong with this BOL?',a:['Nothing: no hazmat, under 30,000 lb, and the date is today','It needs a certified scale','The date is wrong','Atlanta is over a KPRA limit']},
+ {l:'bol',img:['img/bol-homedepot.jpg'],q:'What is the weight of the whole load, and does it need a scale?',a:['27,477.7 lb: no scale','95.46 lb: no scale','27,477.7 lb: it needs a certified scale','95.46 lb: ask the driver to weigh it']},
+ {l:'scale',img:['img/scale-ticket-2.jpg'],q:'The fuel is at 100%. What do you tell the driver?',a:['Slide the tandems back 4 holes, then check the KPRA again','Slide the tandems forward 4 holes','Slide the fifth wheel back 2 notches','Go back to the shipper to restack']},
+ {l:'scale',img:['img/scale-ticket-3.jpg'],q:'The fuel is at 50% of 200 gallons and the tandems can slide. Which slide also leaves room for the fuel?',a:['Tandems forward 7 holes','Tandems forward 4 holes','Tandems back 7 holes','Fifth wheel back 2 notches']},
+ {l:'scale',q:'A spread axle flatbed, tanks full: steer 12,300 · drive 31,000 · trailer 36,000. The tandems can\'t slide. What do you do?',a:['Fifth wheel back 1 notch: the steer goes down to about 11,800','Restack: the trailer is over 34,000','Restack: the tandems can\'t slide','Nothing: every axle is legal']},
+ {l:'scale',q:'Steer 11,900 · drive 33,900 · trailer 34,600. What do you do?',a:['Inform: the gross is 80,400, so it goes back to the shipper to restack','Tandems back 3 holes','Fifth wheel forward 1 notch','Tag the fuel team']},
+ {l:'kpra',q:'A 48 ft flatbed is going to Fresno, California. KPRA is 39 ft 8 in and there are no side skirts. What do you do?',a:['OK: it is under 40 ft, and the skirt rule is for 53 ft box trailers','Inform: no side skirts','Inform: the KPRA is over the limit','Ask the driver to add skirts']},
+ {l:'video',vid:'video/ex-full-daytime.mp4',q:'Watch the driver\'s video. What do you still ask for?',a:['The light test, and the brakes and suspension','Only the plate','Only the mudflaps','Nothing: it is complete']},
+ {l:'video',vid:'video/ex-sides-rear.mp4',q:'Watch the driver\'s video. Which parts are missing?',a:['The front with the air lines, and the light test','The plate','The rear doors','The side DOT tape']},
+ {l:'video',q:'You find three things: a side marker is out, the registration photo is blurry, and a slider pin is out. What goes first?',a:['The slider pin: it is urgent and the truck does not roll','The side marker','The blurry photo','They are all the same: wait until the ticket is done']},
+ {l:'chassis',q:'Rear corner of a chassis: the twist lock head is horizontal and the pin is zip-tied, but the lever points to the back. Is it secured?',a:['No: the lever must face the front','Yes: the head is horizontal','Yes: the pin is zip-tied','Only if the front locks are down']},
+ {l:'trailers',img:['img/tt-tri-axle.jpg'],q:'All the papers are perfect and the load is 28,000 lb. Can we take this trailer?',a:['No: we don\'t take tri-axle trailers at all. Inform','Yes: it is under 30,000 lb','Yes, if the KPRA is OK','Only if it is pre-loaded']},
+ {l:'trailers',q:'A dry van with a roll-up door. It is empty and will be loaded when the driver arrives. What do you do?',a:['Inform: a roll-up door is OK only if the trailer is pre-loaded','OK: a dry van is one of our main trailers','OK: an empty trailer needs no check','Ask for a photo of the hinges']},
+ {l:'groups',q:'You open a truck group by mistake, and there is a new video from the driver. What do you do?',a:['Mark it unread again, or tell the team','Close it: someone else will see it','Write "gtg" so the driver can go','Leave the group']},
+ {l:'inform',q:'Which message to the dispatcher is best?',a:['"Trailer 5322946: the annual inspection expired on 9/1/2026. Please inform the broker."','"There is a problem with the trailer, please check."','"Inspection looks old but I think it is fine."','"gtg after the inspection is fixed."']},
+ {l:'website',q:'Everything is OK except the tread photo, and the driver has not answered yet. What do you do on the website?',a:['Create the ticket as Awaiting driver','Create it as Pending QC','Wait, and create the ticket tomorrow','No ticket until the driver answers']},
+ {l:'website',q:'What do you do before you start checking a truck?',a:['Take the pickup, so nobody else checks the same truck','Create the ticket as Pending QC','Write in the group that the truck is G2G','Call the broker']}
+];
+const finalTest=(function(){
+  const box=$('#finalBox'),n=FQ.length,need=Math.ceil(n*.8);let s=null;
+  const blank=()=>({on:false,name:s?s.name:'',at:0,order:shuffle(FQ.map((_,i)=>i)),ans:{}});
+  const save=()=>store.set('ugl-final',{...s,v:n});
+  const say=t=>{const d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/"/g,'&quot;')};
+  function start(){box.innerHTML=`<div class="stack"><h3>Before you start</h3><ul class="dots"><li>25 questions. It takes about 20 minutes.</li><li>Do it without the cheat sheet and without help.</li><li>You can go back and change an answer until you finish.</li><li>If you leave, the test continues where you stopped.</li></ul>
+    <label class="f">Your name<input id="fName" type="text" autocomplete="name" value="${say(s.name)}"></label><div><button class="btn amber" type="button" id="fStart">Start the final test</button> <span class="hint" id="fNote" role="status"></span></div></div>`;
+    $('#fStart').onclick=()=>{const v=$('#fName').value.trim();if(!v){$('#fNote').textContent='Type your name first.';$('#fName').focus();return}s.name=v;s.on=true;save();ask()}}
+  function ask(){const i=s.order[s.at],x=FQ[i],last=s.at===n-1,left=n-Object.keys(s.ans).length;if(!s.mix)s.mix={};if(!s.mix[i])s.mix[i]=shuffle(x.a.map((_,k)=>k));save();
+    box.innerHTML=`<div class="stack"><div class="qnav"><span class="qnum">Question ${s.at+1} of ${n}</span><span class="qnum">${n-left} answered</span></div><div class="qbar"><i style="width:${(n-left)/n*100}%"></i></div>
+      <div class="q ${x.img||x.vid?'has-img':''}">${x.vid?`<video src="${x.vid}" controls muted playsinline preload="metadata" aria-label="Question video"></video>`:x.img?`<div class="stack">${x.img.map((m,k)=>`<img src="${m}" alt="Paper ${k+1} of ${x.img.length}" title="Click to zoom">`).join('')}</div>`:''}
+      <div class="stack"><h3>${x.q}</h3><div class="answers" role="group" aria-label="Answers">${s.mix[i].map(k=>`<button type="button" data-k="${k}" class="${s.ans[i]===k?'pick':''}" aria-pressed="${s.ans[i]===k}">${x.a[k]}</button>`).join('')}</div>
+      <div class="qnav"><button class="btn ghost" type="button" id="fBack" ${s.at?'':'disabled'}>← Back</button><button class="btn" type="button" id="fNext">${last?'Finish':'Next →'}</button></div><p class="hint" id="fNote" role="status"></p></div></div></div>`;
+    $$('.q img',box).forEach(m=>m.onclick=()=>zoom(m.src,m.alt));
+    $$('.answers button',box).forEach(b=>b.onclick=()=>{s.ans[i]=+b.dataset.k;save();$$('.answers button',box).forEach(o=>{o.classList.toggle('pick',o===b);o.setAttribute('aria-pressed',o===b)})});
+    $('#fBack').onclick=()=>{if(s.at){s.at--;ask()}};
+    $('#fNext').onclick=()=>{if(s.ans[i]===undefined){$('#fNote').textContent='Choose an answer first.';return}if(last){s.end=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});save();result()}else{s.at++;ask()}}}
+  function result(){const miss=s.order.filter(i=>s.ans[i]!==0),good=n-miss.length,pass=good>=need,pct=Math.round(good/n*100),les=[...new Set(miss.map(i=>FQ[i].l))];
+    const sum=`TRAILER CHECK - FINAL TEST\nName: ${s.name}\nDate: ${s.end}\nScore: ${good} / ${n} (${pct}%) - ${pass?'PASSED':'NOT PASSED'}${les.length?`\nReview: ${les.map(nameOf).join(', ')}`:''}`;
+    box.innerHTML=`<div class="stack"><div class="qnum">Final test · ${say(s.name)} · ${s.end}</div><div class="score">${good} / ${n} <small>${pct}%</small></div>
+      <div class="result ${pass?'good':'warn'}"><strong>${pass?'You passed the final test.':'Not passed yet.'}</strong>${pass?'Send your result to your manager.':`You need ${need} of ${n}. Read the lessons below again, then try once more.`}</div>
+      <pre class="msg" id="fSum" style="min-height:0">${say(sum)}</pre><div class="b-actions"><button class="btn amber" type="button" id="fCopy">Copy my result</button><button class="btn ghost" type="button" id="fAgain">Take it again</button><span class="hint" id="fNote" role="status"></span></div>
+      ${miss.length?`<h3>Questions to look at again</h3><ol class="qmiss">${miss.map(i=>`<li><b>${FQ[i].q}</b><a href="#${FQ[i].l}">Lesson: ${nameOf(FQ[i].l)} →</a></li>`).join('')}</ol>`:''}</div>`;
+    $('#fCopy').onclick=()=>copyText($('#fSum').textContent,$('#fSum'),t=>{$('#fNote').textContent=t});
+    $('#fAgain').onclick=()=>{s=blank();save();start()}}
+  const draw=()=>!s.on?start():s.end?result():ask();
+  const v=store.get('ugl-final',null);s=v&&v.v===n&&Array.isArray(v.order)&&v.ans?v:blank();
+  return {draw,reset(){s=null;s=blank();start()}};
+})();
 {const rb=document.getElementById('resetProgress'),note=document.getElementById('resetNote');let armed=false,tm;
   if(rb)rb.onclick=()=>{
     if(!armed){armed=true;rb.textContent='Yes, reset everything';rb.classList.remove('ghost');note.textContent='Click again to confirm. This clears your finished lessons and practice test.';
       clearTimeout(tm);tm=setTimeout(()=>{armed=false;rb.textContent='Reset my progress';rb.classList.add('ghost');note.textContent='Clears your finished lessons and practice test on this computer.'},6000);return}
     clearTimeout(tm);armed=false;
-    ['ugl-done','ugl-last','ugl-best','ugl-bestpct','ugl-quiz'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-    done.clear();paintProgress();topicSel='All';startQuiz();
+    ['ugl-done','ugl-last','ugl-best','ugl-bestpct','ugl-quiz','ugl-final'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    done.clear();paintProgress();topicSel='All';startQuiz();finalTest.reset();
     try{window.dispatchEvent(new Event('ugl-reset'))}catch(e){}
     rb.textContent='Reset my progress';rb.classList.add('ghost');note.textContent='Done: your progress is reset.';
     window.scrollTo({top:0,behavior:'smooth'});
@@ -2267,20 +2337,19 @@ resumeQuiz();
     D.addEventListener('input',run);$('#inspPass').addEventListener('change',run);run();}
 }
 {/* KPRA checker: the same limits as the State limits cards above it */
-  const K={CA:480,MI:486,AL:492,DC:492,FL:492,MD:492,NC:492,NH:492,NJ:492,PA:492,RI:492,SC:492,TN:492,VA:492,VT:492,IL:510,CT:516,IN:516,ME:516,MN:516,NY:516,WI:516};
-  const N={AL:'Alabama',CA:'California',CT:'Connecticut',DC:'Washington DC',FL:'Florida',IL:'Illinois',IN:'Indiana',MD:'Maryland',ME:'Maine',MI:'Michigan',MN:'Minnesota',NC:'North Carolina',NH:'New Hampshire',NJ:'New Jersey',NY:'New York',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',TN:'Tennessee',VA:'Virginia',VT:'Vermont',WI:'Wisconsin'};
+  const K={CA:480,AL:492,DC:492,FL:492,MD:492,NC:492,NH:492,NJ:492,PA:492,RI:492,SC:492,TN:492,VA:492,VT:492,IL:510,CT:516,IN:516,ME:546,MN:516,NY:516,WI:516};
+  const N={AL:'Alabama',CA:'California',CT:'Connecticut',DC:'Washington DC',FL:'Florida',IL:'Illinois',IN:'Indiana',MD:'Maryland',ME:'Maine',MN:'Minnesota',NC:'North Carolina',NH:'New Hampshire',NJ:'New Jersey',NY:'New York',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',TN:'Tennessee',VA:'Virginia',VT:'Vermont',WI:'Wisconsin'};
   const S=$('#kState'),F=$('#kFt'),I=$('#kIn'),o=$('#kOut'),ft=x=>{x=Math.round(x*100)/100;const i=Math.round(x%12*100)/100;return `${Math.floor(x/12)} ft${i?` ${i} in`:''}`};
   S.innerHTML=Object.keys(N).sort((a,b)=>N[a]<N[b]?-1:1).map(k=>`<option value="${k}">${N[k]} (${k})</option>`).join('')+'<option value="">Any other state</option>';S.value='NJ';
   const run=()=>{const k=S.value,L=K[k],v=(+F.value||0)*12+(+I.value||0),set=(c,h,b)=>{o.className='result '+c;o.innerHTML=`<strong>${h}</strong>${b}`};
     $('#kAsk').hidden=!k;
     if(!k)return set('good','Not on our list','Nothing to do for KPRA.');
-    $('#kMsg').textContent=`Brother, your load goes to ${N[k]}. Please make sure the distance between the kingpin and the center of the last axle does not exceed ${ft(L)}${k==='MI'?' and is not under 37 ft 6 in':''}, and send us a photo of the tape.`;
+    $('#kMsg').textContent=`Brother, your load goes to ${N[k]}. Please make sure the distance between the kingpin and the center of the last axle does not exceed ${ft(L)}, and send us a photo of the tape.`;
     const ca=k==='CA'?' Also check the side skirts on a 53 ft box trailer.':'';
     if(F.value===''||+F.value<0||+I.value<0||+I.value>=12)return set('','Check the numbers','Type the feet, and the inches from 0 to 11.');
     if(v<300||v>600)return set('warn','That does not look right',`${ft(v)} is not a normal KPRA for a 53 ft trailer. Ask for a clear photo of the tape.`);
     if(k==='IL'&&v>L&&v<=546)return set('warn',`${ft(v)} is over ${ft(L)} → inform`,'Dispatch has to check the route: 45 ft 6 in is allowed only on Class I and II roads.');
     if(v>L)return set('bad',`Over by ${ft(v-(k==='IL'?546:L)).replace(/^0 ft /,'')} → inform`,`${k==='IL'?'Over 45 ft 6 in: over on every road in Illinois.':`${N[k]} allows ${ft(L)}.`} The driver can usually slide the tandems forward and measure again.${ca}`);
-    if(k==='MI'&&v<450)return set('bad','Under the Michigan minimum → inform','Michigan also has a minimum: 37 ft 6 in.');
     set('good','✓ Within the limit',`${ft(v)} measured, ${N[k]} allows ${ft(L)}.${ca} If the tandems slide back later, measure again.`)};
   [S,F,I].forEach(x=>x.addEventListener('input',run));run();
   $('#kCopy').onclick=()=>copyText($('#kMsg').textContent,$('#kMsg'),t=>{$('#kCopied').textContent=t;setTimeout(()=>$('#kCopied').textContent='',2500)});
@@ -2314,6 +2383,7 @@ resumeQuiz();
 /* ---------- UX: toast, next labels, on-this-page, reading bar, back to top, search ---------- */
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;t.classList.remove('out');clearTimeout(toast.tm);toast.tm=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.hidden=true,300)},2600)}
 const nameOf=l=>{const a=$(`.rail a[data-l="${l}"] .t`);return a?a.textContent:l};
+finalTest.draw();
 function paintNext(){$$('[data-done]').forEach(b=>{const l=b.dataset.done,i=LESSONS.indexOf(l),n=LESSONS[i+1];
   b.innerHTML=(done.has(l)?'<span class="dn">✓ Done</span> · ':'Mark done · ')+(n?`Next: ${nameOf(n)} →`:'Open the cheat sheet →');b.classList.toggle('is-done',done.has(l))})}
 paintNext();
@@ -2339,7 +2409,7 @@ $('#totop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 const IDX=[];
 $$('section.view').forEach(sec=>{const v=sec.id.slice(2),vn=v==='cheatsheet'?'Cheat sheet':nameOf(v);
   const h1=$('h1',sec);if(h1)IDX.push({v,vn,kind:'Lesson',t:h1.textContent,el:h1});
-  $$('h2,h3,h4',sec).forEach(h=>{if(h.closest('.pal,#quiz,.otp'))return;const card=h.closest('.check,.card');const body=card&&card!==sec?card.textContent:'';IDX.push({v,vn,kind:h.tagName==='H2'?'Section':'Card',t:h.textContent.trim(),d:body.replace(h.textContent,'').replace(/\s+/g,' ').trim().slice(0,140),el:card&&card.matches('.check,.card')?card:h})});
+  $$('h2,h3,h4',sec).forEach(h=>{if(h.closest('.pal,#quiz,#finalBox,.otp'))return;const card=h.closest('.check,.card');const body=card&&card!==sec?card.textContent:'';IDX.push({v,vn,kind:h.tagName==='H2'?'Section':'Card',t:h.textContent.trim(),d:body.replace(h.textContent,'').replace(/\s+/g,' ').trim().slice(0,140),el:card&&card.matches('.check,.card')?card:h})});
   $$('.keypoints li',sec).forEach(li=>IDX.push({v,vn,kind:'Key point',t:li.textContent.trim(),el:li}));
   $$('.rule',sec).forEach(r=>IDX.push({v,vn,kind:'Rule',t:r.textContent.replace(/\s+/g,' ').trim(),el:r}));
   $$('#sheet li',sec).forEach(li=>IDX.push({v,vn,kind:li.closest('.card').querySelector('h3').textContent,t:li.textContent.trim(),el:li}));
